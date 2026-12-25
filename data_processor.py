@@ -1,6 +1,7 @@
 """Scan data, measurements and CSV output. No user interface code lives here."""
 import csv
 import datetime
+import math
 import os
 
 import numpy as np
@@ -160,15 +161,78 @@ class ScanData:
             writer.writerows(zip(*(values for _, values in columns)))
 
     def load_csv(self, path):
-        """Open a scan from the autosave history. Raises ValueError if it is not one."""
-        with open(path, newline="", encoding="utf-8") as file:
-            rows = list(csv.reader(file))
-        if not rows or not {"Position", "Intensity"} <= set(rows[0]):
-            raise ValueError("This file is not a saved scan.")
-        x, y = rows[0].index("Position"), rows[0].index("Intensity")
-        points = [(float(row[x]), float(row[y])) for row in rows[1:] if row]
+        """Open a scan saved by any version of the app. Returns the number of sweeps found: the last complete one is
+        kept. Raises ValueError, and changes nothing, if the file is not a scan."""
+        sweeps = split_sweeps(read_points(path))
+        longest = max(map(len, sweeps))
+        points = [sweep for sweep in sweeps if len(sweep) == longest][-1]
         self.clear()
         self.points = points
+        return len(sweeps)
+
+
+def read_points(path):
+    """(position, intensity) pairs from a CSV file, whatever its delimiter, decimal sign, encoding or headings."""
+    with open(path, "rb") as file:
+        raw = file.read()
+    try:
+        text = raw.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        text = raw.decode("cp1252", "replace")
+    lines = [line for line in text.splitlines() if line.strip()]
+    if not lines or "\0" in text:
+        raise ValueError("This file is not a saved scan.")
+    delimiter = next((mark for mark in "\t;" if mark in lines[0]), ",")
+    rows = [[cell.strip() for cell in row] for row in csv.reader(lines, delimiter=delimiter)]
+
+    def number(cell):
+        value = float(cell.replace(",", "."))
+        if not math.isfinite(value):
+            raise ValueError
+        return value
+    try:
+        number(rows[0][0])
+        heading = None
+    except ValueError:
+        heading = rows.pop(0)
+    # The first version of the app called the device position "Wavelength", without a unit.
+    x = y = None
+    if heading:
+        x = next((heading.index(name) for name in ("Position", "Wavelength") if name in heading), None)
+        y = heading.index("Intensity") if "Intensity" in heading else None
+        if x is None or y is None:
+            raise ValueError("This file is not a saved scan. It needs a Position and an Intensity column.")
+    points = []
+    try:
+        if not heading:
+            x, y = 0, _intensity_column([[number(cell or "0") for cell in row] for row in rows])
+        for row in rows:
+            points.append((number(row[x]), number(row[y])))
+    except (ValueError, IndexError):
+        raise ValueError(f"This file is not a saved scan. Line {len(points) + (2 if heading else 1)} "
+                         "is not a reading.") from None
+    if len(points) < 2:
+        raise ValueError("This file has no readings.")
+    return points
+
+
+def _intensity_column(rows):
+    """Without headings, the second column is a wavelength only if it rises or falls evenly with the position."""
+    if len(rows[0]) < 3 or len(rows) < 3:
+        return 1
+    x, second = np.array([row[:2] for row in rows], float).T
+    if np.ptp(x) == 0 or np.ptp(second) == 0:
+        return 1
+    fit = np.polyval(np.polyfit(x, second, 1), x)
+    return 2 if np.abs(fit - second).max() <= 0.011 else 1
+
+
+def split_sweeps(points):
+    """Continuous scans saved by the first version hold several sweeps, one after the other."""
+    steps = np.diff([x for x, _ in points])
+    direction = 1 if np.sum(steps > 0) >= np.sum(steps < 0) else -1
+    cuts = [0] + [int(i) + 1 for i in np.flatnonzero(steps * direction < 0)] + [len(points)]
+    return [points[a:b] for a, b in zip(cuts, cuts[1:])]
 
 
 class RawLog:

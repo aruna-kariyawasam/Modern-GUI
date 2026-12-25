@@ -1309,3 +1309,125 @@ def test_python_layout_matches_the_designer_file():
 def test_help_has_no_placeholder_text():
     import main_application
     assert "XX" not in main_application.HELP and "PDF report" in main_application.HELP
+
+
+# ----------------------------------------------------------------- opening scans
+
+def choose(monkeypatch, path):
+    monkeypatch.setattr(QFileDialog, "getOpenFileName", lambda *_a, **_k: (str(path), ""))
+
+
+@pytest.mark.parametrize("name, points, peak", [
+    ("08 real plot data under room light.csv", 100, 1433), ("01.csv", 100, 4095), ("04.csv", 100, None)])
+def test_open_csv_reads_scans_from_the_first_version(window, popups, monkeypatch, name, points, peak):
+    choose(monkeypatch, os.path.join(ROOT, "CSV", name))
+    window.ui.openBtn.click()
+    assert not popups and len(window.data.points) == points and not window.unsaved and not window.simulated
+    positions = [x for x, _ in window.data.points]
+    assert positions == sorted(positions) and (peak is None or max(y for _, y in window.data.points) == peak)
+    assert ("sweeps" in window.ui.statusLabel.text()) == (name != "08 real plot data under room light.csv")
+    assert window.ui.exportCSV.isEnabled() and window.opened_file == name
+
+
+@pytest.mark.parametrize("delimiter", [",", ";", "\t"])
+@pytest.mark.parametrize("point", [".", ","])
+@pytest.mark.parametrize("header", [True, False])
+@pytest.mark.parametrize("calibrated", [True, False])
+@pytest.mark.parametrize("reference", [True, False])
+def test_open_csv_reads_every_format_the_app_saves(tmp_path, delimiter, point, header, calibrated, reference):
+    data = ScanData()
+    data.calibration = ((100, 400), (200, 703.3)) if calibrated else None
+    data.points = [(float(x), 1500 + 700 * np.sin(x / 9)) for x in range(100, 200)]
+    if reference:
+        data.reference = np.arange(100., 200.), np.full(100, 2500.)
+    path = tmp_path / "scan.csv"
+    data.save_csv(str(path), delimiter, 2, header, point, "utf-8-sig")
+    again = ScanData()
+    assert again.load_csv(str(path)) == 1
+    assert np.allclose(again.points, data.points, atol=0.006)
+
+
+def test_open_csv_reads_old_files_without_headings(tmp_path):
+    path = tmp_path / "old.csv"
+    path.write_text("100,1692,0.08\n101,1735,0.07\n102,1719,0.10\n103,1885,-0.01\n")
+    data = ScanData()
+    data.load_csv(str(path))
+    assert data.points == [(100, 1692), (101, 1735), (102, 1719), (103, 1885)]
+
+
+@pytest.mark.parametrize("content", [
+    b"", b"hello", b"Name,Age\nA,3\n", b"Position,Intensity\n", b"Position,Intensity\n1,2\n3,abc\n", b"1,2\n",
+    b"Position,Intensity\n1,2\n2\n", b"\x89PNG\r\n\x1a\n\x00\x00", b"Position,Intensity\n1,nan\n2,3\n",
+    b"Wavelength (nm),Intensity\n400,2\n401,3\n"])
+def test_open_csv_refuses_other_files_and_keeps_the_scan(window, popups, monkeypatch, tmp_path, content):
+    window.data.points = [(1, 2), (2, 3)]
+    path = tmp_path / "other.csv"
+    path.write_bytes(content)
+    choose(monkeypatch, path)
+    window.ui.openBtn.click()
+    assert popups.pop()[1] == "Could not open the scan" and window.data.points == [(1, 2), (2, 3)]
+
+
+def test_open_csv_cancel_and_during_a_scan(window, popups, monkeypatch):
+    window.data.points = [(1, 2), (2, 3)]
+    choose(monkeypatch, "")
+    window.ui.openBtn.click()
+    assert window.data.points == [(1, 2), (2, 3)] and not popups
+    window.serial.scan_active = True
+    window.update_buttons()
+    assert not window.ui.openBtn.isEnabled()
+    window.serial.scan_active = False
+
+
+def test_opened_blank_and_sample_give_absorbance(window, popups, monkeypatch, tmp_path):
+    for name, level in (("blank", 1000), ("sample", 100)):
+        path = tmp_path / f"{name}.csv"
+        path.write_text("Wavelength,Intensity\n" + "".join(f"{x},{level}\n" for x in range(100, 150)))
+        choose(monkeypatch, path)
+        window.ui.openBtn.click()
+        if name == "blank":
+            window.ui.setRefBtn.click()
+    window.ui.absorbanceCheck.setChecked(True)
+    assert np.allclose(window.data.absorbance()[1], 1) and not popups
+
+
+def test_open_csv_button_shrinks_to_its_icon_only_when_needed(window):
+    window.resize(1366, 700)
+    QTest.qWait(50)
+    assert window.ui.openBtn.text() == "Open CSV"
+    for width in range(window.minimumWidth(), 1366, 20):
+        window.resize(width, 600)
+        QTest.qWait(5)
+        button = window.ui.openBtn
+        assert button.isHidden() or button.width() >= button.sizeHint().width() - 2
+        assert button.isHidden() or button.text() or "Open CSV" in button.toolTip()
+    window.resize(1366, 700)
+    QTest.qWait(50)
+    assert window.ui.openBtn.text() == "Open CSV"
+
+
+def test_open_csv_from_the_reports_window_and_by_shortcut(window, popups, monkeypatch):
+    from PyQt5.QtWidgets import QPushButton
+    choose(monkeypatch, os.path.join(ROOT, "CSV", "08 real plot data under room light.csv"))
+    window.resize(window.minimumSize())
+
+    def run(dialog):
+        next(b for b in dialog.findChildren(QPushButton) if b.text() == "Open CSV").click()
+        assert dialog.result() == QDialog.Accepted
+    monkeypatch.setattr(window, "_run", run)
+    window.show_reports()
+    assert len(window.data.points) == 100
+    window.data.clear()
+    window.shortcuts["key_open"].activated.emit()
+    assert len(window.data.points) == 100 and not popups
+
+
+def test_report_names_the_opened_file(window, popups, monkeypatch, tmp_path):
+    choose(monkeypatch, os.path.join(ROOT, "CSV", "08 real plot data under room light.csv"))
+    window.ui.openBtn.click()
+    seen = []
+    monkeypatch.setattr(main, "write_pdf", lambda path, details, *_a: seen.append(dict(details)))
+    monkeypatch.setattr(main.ReportDialog, "exec_", lambda self: QDialog.Accepted)
+    monkeypatch.setattr(QFileDialog, "getSaveFileName", lambda *_a, **_k: (str(tmp_path / "r.pdf"), ""))
+    window.export_report()
+    assert seen[0]["Source"] == "Saved scan: 08 real plot data under room light.csv" and not seen[0]["Scanned"]

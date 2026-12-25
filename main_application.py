@@ -28,7 +28,7 @@ from spectrum_bar import wavelength_brush
 BAUD_RATES = ["9600", "19200", "38400", "57600", "115200", "230400"]
 ICONS = {"settingBtn": "settings", "reportBtn": "report", "helpBtn": "help", "refreshBtn": "refresh",
          "connectBtn": "plug", "setRefBtn": "target", "clearRefBtn": "remove", "exportCSV": "table",
-         "exportPNG": "image", "exportFullReport": "report", "exportSS": "camera", "zoomBtn": "zoom",
+         "exportPNG": "image", "exportFullReport": "report", "exportSS": "camera", "openBtn": "table", "zoomBtn": "zoom",
          "clearGrpBtn": "clear", "stopScanBtn": "stop", "startScanBtn": "play"}
 ICON_HUES = dict(theme.BUTTON_HUES, settingBtn="cyan", reportBtn="amber", helpBtn="violet")
 HELP = """
@@ -42,6 +42,8 @@ one, which stays visible as a faint line. If you stop part-way through a later s
 <li><b>Zoom.</b> Press Zoom and drag a box on the graph, or use the mouse wheel. Reset View shows everything again.</li>
 <li><b>Export.</b> Save the readings (CSV), the graph, a PDF report or a picture of the screen. Reports lists your PDFs
 and autosaved scans.</li>
+<li><b>Open CSV.</b> Shows a scan that you saved earlier, also from the first version of the app. To see its
+absorbance, open the blank, press Set Ref, then open the sample.</li>
 </ol>
 <h3>Position or wavelength?</h3>
 <p>The device sends positions. They are shown as positions until you enter two known wavelengths in
@@ -92,9 +94,11 @@ class MainApp(QWidget):
         self.simulated = False
         self.reference_simulated = False
         self.scan_time = None
+        self.opened_file = ""
         self.zoomed = False
         self.scan_finished = False
         self._metric_columns = 6
+        self._open_widths = (0, 0)      # Open CSV as an icon only, and with its text
         self._no_reply = 5.0            # seconds
         self.region = Region()
         self.raw_log = None
@@ -178,7 +182,7 @@ class MainApp(QWidget):
         ui = self.ui
         for button, slot in ((ui.connectBtn, self.toggle_connection), (ui.refreshBtn, self.refresh_ports),
                              (ui.startScanBtn, self.start_scan), (ui.stopScanBtn, self.stop_scan),
-                             (ui.clearGrpBtn, self.clear_graph), (ui.zoomBtn, self.toggle_zoom),
+                             (ui.clearGrpBtn, self.clear_graph), (ui.openBtn, self.open_csv), (ui.zoomBtn, self.toggle_zoom),
                              (ui.setRefBtn, self.set_reference), (ui.clearRefBtn, self.clear_reference),
                              (ui.exportCSV, self.export_csv), (ui.exportPNG, self.export_png),
                              (ui.exportSS, self.export_screenshot), (ui.exportFullReport, self.export_report),
@@ -199,7 +203,7 @@ class MainApp(QWidget):
                 "key_start": ui.startScanBtn.click, "key_stop": ui.stopScanBtn.click,
                 "key_clear": ui.clearGrpBtn.click, "key_zoom": ui.zoomBtn.click, "key_reference": ui.setRefBtn.click,
                 "key_absorbance": ui.absorbanceCheck.click, "key_save": self.save_default,
-                "key_csv": ui.exportCSV.click, "key_graph": ui.exportPNG.click,
+                "key_open": ui.openBtn.click, "key_csv": ui.exportCSV.click, "key_graph": ui.exportPNG.click,
                 "key_report": ui.exportFullReport.click, "key_screen": ui.exportSS.click,
                 "key_theme": self.switch_theme, "key_full_screen": self.toggle_full_screen,
                 "key_settings": ui.settingBtn.click, "key_help": ui.helpBtn.click, "key_exit": self.close}.items():
@@ -264,7 +268,7 @@ class MainApp(QWidget):
         """Add the keys to each button's tooltip."""
         for key, name in (("key_connect", "connectBtn"), ("key_refresh", "refreshBtn"), ("key_start", "startScanBtn"),
                           ("key_stop", "stopScanBtn"), ("key_clear", "clearGrpBtn"), ("key_zoom", "zoomBtn"),
-                          ("key_reference", "setRefBtn"), ("key_csv", "exportCSV"), ("key_graph", "exportPNG"),
+                          ("key_reference", "setRefBtn"), ("key_open", "openBtn"), ("key_csv", "exportCSV"), ("key_graph", "exportPNG"),
                           ("key_report", "exportFullReport"), ("key_screen", "exportSS"),
                           ("key_settings", "settingBtn"), ("key_help", "helpBtn")):
             keys = QKeySequence(self.settings[key]).toString(QKeySequence.NativeText)
@@ -313,6 +317,12 @@ class MainApp(QWidget):
         self._side_height = ui.sideContents.minimumSizeHint().height()
         needed = ui.sideContents.minimumSizeHint().width() + 14
         ui.sideBar.setFixedWidth(max(needed, round(292 * self.look.scale)))
+        widths = []
+        for text in ("", tr("Open CSV")):
+            ui.openBtn.setText(text)
+            widths.append(ui.openBtn.sizeHint().width() + ui.plotToolbar.spacing())
+        self._open_widths = tuple(widths)
+        ui.openBtn.setAccessibleName(tr("Open CSV"))
         self._arrange_metrics()
         space = self.screen().availableSize()
         self.setMinimumSize(min(ui.sideBar.width() + self._toolbar_width() + round(90 * self.look.scale),
@@ -495,7 +505,7 @@ class MainApp(QWidget):
             return
         self.data.clear()
         self.unsaved = False
-        self.simulated = self.serial.port_name == SIMULATED
+        self.simulated, self.opened_file = self.serial.port_name == SIMULATED, ""
         self.scan_finished = False
         self._last_data, self._longest_gap = time.monotonic(), 0.0
         self._open_raw_log()
@@ -730,6 +740,7 @@ class MainApp(QWidget):
         ui.startScanBtn.setEnabled(not scanning)
         ui.stopScanBtn.setEnabled(scanning)
         ui.scanMode.setEnabled(not scanning)
+        ui.openBtn.setEnabled(not scanning)
         ui.clearGrpBtn.setEnabled(has_data or scanning)
         ui.clearRefBtn.setEnabled(self.data.reference is not None)
         for button in (ui.exportPNG, ui.exportCSV, ui.exportFullReport):
@@ -744,8 +755,11 @@ class MainApp(QWidget):
         self.say("Drag a box on the graph to zoom in. Press Reset View to see everything.")
 
     def view_changed(self, *_):
+        if self.zoomed:
+            return
         self.zoomed = True
         self.ui.zoomBtn.setText(tr("Reset View"))
+        self._arrange_metrics()
 
     def reset_view(self):
         """Show all data again and keep following new readings."""
@@ -758,6 +772,7 @@ class MainApp(QWidget):
             box.enableAutoRange()
         self.zoomed = False
         self.ui.zoomBtn.setText(tr("Zoom"))
+        self._arrange_metrics()
 
     def move_crosshair(self, where):
         plot = self.ui.plotWidget
@@ -869,16 +884,30 @@ class MainApp(QWidget):
         if self.serial.scan_active or not self.may_discard("open another one", "warn_replace"):
             return False
         try:
-            self.data.load_csv(path)
+            sweeps = self.data.load_csv(path)
         except (OSError, ValueError) as error:
             QMessageBox.warning(self, "Could not open the scan", str(error))
             return False
         self.unsaved, self.scan_finished = False, True
         self.simulated = "SIMULATED" in os.path.basename(path)
         self.scan_time = datetime.datetime.fromtimestamp(os.path.getmtime(path))
+        self.opened_file = ""
         self.reset_view()
         self.redraw()
-        self.say(f"Opened a saved scan with {len(self.data.points)} points.")
+        self.say(f"Opened a saved scan with {len(self.data.points)} points." if sweeps == 1 else
+                 f"The file holds {sweeps} sweeps. Showing the last complete one ({len(self.data.points)} points).")
+        return True
+
+    def open_csv(self):
+        """Open a scan that the user saved, also one from the first version of the app."""
+        if self.serial.scan_active:
+            return False
+        path, _ = QFileDialog.getOpenFileName(self, tr("Open CSV"), self.settings.folder(),
+                                              "Saved scans (*.csv *.txt)")
+        if not path or not self.open_session(path):
+            return False
+        self.scan_time = None           # a file's date is not always the date of the scan
+        self.opened_file = os.path.basename(path)
         return True
 
     def export_csv(self):
@@ -921,7 +950,8 @@ class MainApp(QWidget):
         simulated = self.simulated or (compared and self.reference_simulated)
         details = dialog.details() + [
             ("Scanned", self.region.date_time(self.scan_time) if self.scan_time else ""),
-            ("Source", "Simulated device (not a real measurement)" if simulated else "Spectrophotometer"),
+            ("Source", "Simulated device (not a real measurement)" if simulated else
+             f"Saved scan: {self.opened_file}" if self.opened_file else "Spectrophotometer"),
             ("Horizontal axis", "Wavelength, calibrated from {} and {} nm".format(
                 *(f"{point[1]:g}" for point in data.calibration)) if data.calibrated
              else "Device position, not calibrated to wavelength")]
@@ -990,6 +1020,9 @@ class MainApp(QWidget):
             tabs.addTab(page, title)
         buttons = QDialogButtonBox(QDialogButtonBox.Close)
         buttons.rejected.connect(dialog.reject)
+        button = buttons.addButton(tr("Open CSV"), QDialogButtonBox.ActionRole)
+        button.setEnabled(not self.serial.scan_active)
+        button.clicked.connect(lambda: self.open_csv() and dialog.accept())
         layout = QVBoxLayout(dialog)
         layout.addWidget(tabs)
         layout.addWidget(buttons)
@@ -1071,9 +1104,16 @@ class MainApp(QWidget):
                     round(14 * self.look.space), round(10 * space), round(10 * self.look.space), round(10 * space))
             ui.plotCardLayout.setContentsMargins(*(round(margin * (space if row else self.look.space))
                                                    for row, margin in ((0, 16), (1, 12), (0, 16), (1, 12))))
-        ui.plotTitle.setVisible(width - round(70 * scale) > self._toolbar_width() + ui.plotTitle.sizeHint().width())
+        room = width - round(70 * scale) - self._toolbar_width()
+        icon_only, with_text = self._open_widths
+        text = tr("Open CSV") if room >= with_text else ""
+        if ui.openBtn.text() != text:
+            ui.openBtn.setText(text)
+        ui.openBtn.setVisible(room >= icon_only)        # it is also in the Reports window
+        ui.plotTitle.setVisible(room > with_text + ui.plotTitle.sizeHint().width())
 
     def _toolbar_width(self):
+        """Width of the buttons that are always above the graph."""
         ui = self.ui
         return sum(button.sizeHint().width() + ui.plotToolbar.spacing()
                    for button in (ui.zoomBtn, ui.clearGrpBtn, ui.stopScanBtn, ui.startScanBtn))

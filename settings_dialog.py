@@ -23,6 +23,7 @@ SHORTCUTS = {           # setting: (label, default keys)
     "key_start": ("Start scan", "F5"), "key_stop": ("Stop scan", "F6"), "key_clear": ("Clear graph", "Ctrl+L"),
     "key_zoom": ("Zoom / reset view", "Ctrl+0"), "key_reference": ("Set reference", "Ctrl+B"),
     "key_absorbance": ("Show or hide absorbance", "Ctrl+Shift+A"), "key_save": ("Save now", "Ctrl+S"),
+    "key_open": ("Open CSV", "Ctrl+O"),
     "key_csv": ("Export CSV", "Ctrl+E"), "key_graph": ("Export graph", "Ctrl+Shift+S"),
     "key_report": ("Export report", "Ctrl+P"), "key_screen": ("Export screenshot", "F12"),
     "key_theme": ("Switch dark / light", "Ctrl+T"), "key_full_screen": ("Full screen", "F11"),
