@@ -26,7 +26,7 @@ METRICS = ("peakValue", "maxIntensity", "fwhm", "centroid", "auc", "snr")
 SPECTRUM = ("violet", "blue", "cyan", "green", "amber", "red")      # shortest to longest wavelength
 METRIC_HUES = dict(zip(METRICS, SPECTRUM))
 BUTTON_HUES = {"refreshBtn": "cyan", "setRefBtn": "violet", "clearRefBtn": "red", "exportCSV": "green",
-               "exportPNG": "blue", "exportFullReport": "amber", "exportSS": "violet", "zoomBtn": "blue",
+               "exportPNG": "blue", "exportFullReport": "amber", "exportSS": "violet", "openBtn": "green", "zoomBtn": "blue",
                "clearGrpBtn": "amber"}
 SECTION_HUES = {"connection": "blue", "acquisition": "green", "reference": "violet", "export": "amber"}
 

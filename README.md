@@ -23,8 +23,9 @@ microcontroller-based instrument, in one window.
 - **Honest results:** saturated readings are marked in red, and a value that cannot be measured shows a dash.
 - **PDF report:** details, written findings, the reference, sample and absorbance graphs, and the readings.
 - **Export:** CSV, PNG, JPEG, SVG and screenshots, with optional auto-save and scan history.
+- **Open saved scans:** *Open CSV* shows a scan again, also one from the first version of the app.
 - **Reliable serial link:** unplugging the device keeps your readings, and the app can reconnect by itself.
-- **Your way:** dark and light themes, accent colours, 18 editable shortcuts, high-contrast and colour-blind modes, and
+- **Your way:** dark and light themes, accent colours, 19 editable shortcuts, high-contrast and colour-blind modes, and
   five interface languages (English, Chinese, Korean, French and Russian).
 - **Any screen:** from 800 x 480 panels up to 4K.
 
@@ -116,6 +117,7 @@ below 5. The written findings in a report describe how the sample absorbs light.
 | `Ctrl+B` | Set reference | `Ctrl+P` | Export report |
 | `Ctrl+Shift+A` | Show or hide absorbance | `Ctrl+T` | Switch theme |
 | `Ctrl+0` | Zoom or reset the view | `F11` | Full screen |
+| `Ctrl+O` | Open CSV | `Ctrl+L` | Clear graph |
 
 You can change all of them in *Settings > Shortcuts*.
 

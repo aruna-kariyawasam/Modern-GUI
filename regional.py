@@ -31,6 +31,7 @@ Graph: 图表 | 그래프 | Graphique | График
 Report: 报告 | 보고서 | Rapport | Отчёт
 Screen: 截图 | 화면 | Écran | Снимок
 Live spectrum: 实时光谱 | 실시간 스펙트럼 | Spectre en direct | Спектр
+Open CSV: 打开 CSV | CSV 열기 | Ouvrir CSV | Открыть CSV
 Zoom: 缩放 | 확대 | Zoom | Масштаб
 Reset View: 重置视图 | 보기 초기화 | Vue initiale | Сбросить вид
 Clear: 清除 | 지우기 | Effacer | Очистить
