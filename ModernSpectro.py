@@ -9,915 +9,445 @@
 
 
 from PyQt5 import QtCore, QtGui, QtWidgets
-import os, sys
-
-def resource_path(relative_path):
-    """ Get absolute path to resource, works for dev and for PyInstaller """
-    base_path = getattr(sys, "_MEIPASS", os.path.dirname(__file__))
-    return os.path.join(base_path, relative_path)
 
 
 class Ui_Form(object):
     def setupUi(self, Form):
         Form.setObjectName("Form")
-        Form.setWindowModality(QtCore.Qt.WindowModal)
-        Form.resize(1368, 701)
-        Form.setStyleSheet("QWidget{\n"
-"    background-color:#060226;\n"
-"}")
-        self.scrollArea = QtWidgets.QScrollArea(Form)
-        self.scrollArea.setGeometry(QtCore.QRect(0, 0, 1381, 701))
-        self.scrollArea.setWidgetResizable(True)
-        self.scrollArea.setObjectName("scrollArea")
-        self.scrollAreaWidgetContents = QtWidgets.QWidget()
-        self.scrollAreaWidgetContents.setGeometry(QtCore.QRect(0, 0, 1379, 699))
-        self.scrollAreaWidgetContents.setObjectName("scrollAreaWidgetContents")
-        self.UpperSection = QtWidgets.QFrame(self.scrollAreaWidgetContents)
-        self.UpperSection.setGeometry(QtCore.QRect(0, 0, 1368, 80))
-        self.UpperSection.setStyleSheet("QFrame {\n"
-"    background-color: rgba(30, 30, 47, 204);\n"
-"    border-top-left-radius: 0px;\n"
-"    border-top-right-radius: 0px;\n"
-"    border-bottom-right-radius: 15px;\n"
-"    border-bottom-left-radius: 15px;\n"
-"    padding: 10px;\n"
-"    border:0.5px solid #170c66;\n"
-"}\n"
-"\n"
-"\n"
-"QFrame#lineTop {\n"
-"    border-bottom: 1px solid rgba(255, 255, 255, 0.05);\n"
-"}\n"
-"")
-        self.UpperSection.setFrameShape(QtWidgets.QFrame.StyledPanel)
-        self.UpperSection.setFrameShadow(QtWidgets.QFrame.Raised)
-        self.UpperSection.setObjectName("UpperSection")
-        self.settingBtn = QtWidgets.QPushButton(self.UpperSection)
-        self.settingBtn.setGeometry(QtCore.QRect(870, 20, 141, 41))
-        font = QtGui.QFont()
-        font.setFamily("Arial Rounded MT Bold")
-        font.setPointSize(11)
-        font.setBold(False)
-        font.setWeight(50)
-        self.settingBtn.setFont(font)
+        Form.resize(1280, 740)
+        Form.setMinimumSize(QtCore.QSize(740, 430))
+        self.mainLayout = QtWidgets.QVBoxLayout(Form)
+        self.mainLayout.setContentsMargins(0, 0, 0, 0)
+        self.mainLayout.setSpacing(0)
+        self.mainLayout.setObjectName("mainLayout")
+        self.headerBar = QtWidgets.QFrame(Form)
+        self.headerBar.setObjectName("headerBar")
+        self.headerLayout = QtWidgets.QHBoxLayout(self.headerBar)
+        self.headerLayout.setContentsMargins(16, 8, 16, 8)
+        self.headerLayout.setSpacing(8)
+        self.headerLayout.setObjectName("headerLayout")
+        self.logoLabel = QtWidgets.QLabel(self.headerBar)
+        self.logoLabel.setText("")
+        self.logoLabel.setObjectName("logoLabel")
+        self.headerLayout.addWidget(self.logoLabel)
+        self.titleLabel = QtWidgets.QLabel(self.headerBar)
+        self.titleLabel.setObjectName("titleLabel")
+        self.headerLayout.addWidget(self.titleLabel)
+        spacerItem = QtWidgets.QSpacerItem(10, 10, QtWidgets.QSizePolicy.Expanding, QtWidgets.QSizePolicy.Minimum)
+        self.headerLayout.addItem(spacerItem)
+        self.connectionStatus = QtWidgets.QLabel(self.headerBar)
+        self.connectionStatus.setAlignment(QtCore.Qt.AlignCenter)
+        self.connectionStatus.setMinimumSize(QtCore.QSize(0, 32))
+        self.connectionStatus.setObjectName("connectionStatus")
+        self.headerLayout.addWidget(self.connectionStatus)
+        self.settingBtn = QtWidgets.QPushButton(self.headerBar)
+        self.settingBtn.setMinimumSize(QtCore.QSize(0, 34))
         self.settingBtn.setCursor(QtGui.QCursor(QtCore.Qt.PointingHandCursor))
-        self.settingBtn.setStyleSheet("QPushButton {\n"
-"    background-color: #2a2a40;\n"
-"    color: white;\n"
-"    border: 1px solid #3c3c5c;\n"
-"    border-radius: 15px;\n"
-"    padding: 6px 12px;\n"
-"}\n"
-"\n"
-"QPushButton:hover {\n"
-"    background-color: #3c3c5c;\n"
-"}\n"
-"")
-        icon = QtGui.QIcon()
-        icon.addPixmap(QtGui.QPixmap(resource_path("Icons/settings.png")), QtGui.QIcon.Normal, QtGui.QIcon.Off)
-        self.settingBtn.setIcon(icon)
-        self.settingBtn.setIconSize(QtCore.QSize(25, 25))
         self.settingBtn.setObjectName("settingBtn")
-        self.reportBtn = QtWidgets.QPushButton(self.UpperSection)
-        self.reportBtn.setGeometry(QtCore.QRect(1040, 20, 141, 41))
-        font = QtGui.QFont()
-        font.setFamily("Arial Rounded MT Bold")
-        font.setPointSize(11)
-        self.reportBtn.setFont(font)
+        self.headerLayout.addWidget(self.settingBtn)
+        self.reportBtn = QtWidgets.QPushButton(self.headerBar)
+        self.reportBtn.setMinimumSize(QtCore.QSize(0, 34))
         self.reportBtn.setCursor(QtGui.QCursor(QtCore.Qt.PointingHandCursor))
-        self.reportBtn.setStyleSheet("QPushButton {\n"
-"    background-color: #2a2a40;\n"
-"    color: white;\n"
-"    border: 1px solid #3c3c5c;\n"
-"    border-radius: 15px;\n"
-"    padding: 6px 12px;\n"
-"}\n"
-"\n"
-"QPushButton:hover {\n"
-"    background-color: #3c3c5c;\n"
-"}\n"
-"")
-        icon1 = QtGui.QIcon()
-        icon1.addPixmap(QtGui.QPixmap(resource_path("Icons/seo-report.png")), QtGui.QIcon.Normal, QtGui.QIcon.Off)
-        self.reportBtn.setIcon(icon1)
-        self.reportBtn.setIconSize(QtCore.QSize(25, 25))
         self.reportBtn.setObjectName("reportBtn")
-        self.helpBtn = QtWidgets.QPushButton(self.UpperSection)
-        self.helpBtn.setGeometry(QtCore.QRect(1210, 20, 131, 41))
-        font = QtGui.QFont()
-        font.setFamily("Arial Rounded MT Bold")
-        font.setPointSize(11)
-        self.helpBtn.setFont(font)
+        self.headerLayout.addWidget(self.reportBtn)
+        self.helpBtn = QtWidgets.QPushButton(self.headerBar)
+        self.helpBtn.setMinimumSize(QtCore.QSize(0, 34))
         self.helpBtn.setCursor(QtGui.QCursor(QtCore.Qt.PointingHandCursor))
-        self.helpBtn.setStyleSheet("QPushButton {\n"
-"    background-color: #2a2a40;\n"
-"    color: white;\n"
-"    border: 1px solid #3c3c5c;\n"
-"    border-radius: 15px;\n"
-"    padding: 6px 12px;\n"
-"}\n"
-"\n"
-"QPushButton:hover {\n"
-"    background-color: #3c3c5c;\n"
-"}\n"
-"")
-        icon2 = QtGui.QIcon()
-        icon2.addPixmap(QtGui.QPixmap(resource_path("Icons/help.png")), QtGui.QIcon.Normal, QtGui.QIcon.Off)
-        self.helpBtn.setIcon(icon2)
-        self.helpBtn.setIconSize(QtCore.QSize(25, 25))
         self.helpBtn.setObjectName("helpBtn")
-        self.pushButton = QtWidgets.QPushButton(self.UpperSection)
-        self.pushButton.setGeometry(QtCore.QRect(20, 10, 321, 61))
-        font = QtGui.QFont()
-        font.setPointSize(-1)
-        font.setBold(True)
-        font.setWeight(75)
-        self.pushButton.setFont(font)
-        self.pushButton.setStyleSheet("QPushButton {\n"
-"    color: #00aaff;\n"
-"    font-size: 25px;\n"
-"    font-weight: bold;\n"
-"    background-color:transparent;\n"
-"}\n"
-"")
-        icon3 = QtGui.QIcon()
-        icon3.addPixmap(QtGui.QPixmap(resource_path("Icons/letter-s.png")), QtGui.QIcon.Normal, QtGui.QIcon.Off)
-        self.pushButton.setIcon(icon3)
-        self.pushButton.setIconSize(QtCore.QSize(60, 60))
-        self.pushButton.setObjectName("pushButton")
-        self.ConStatus = QtWidgets.QLabel(self.UpperSection)
-        self.ConStatus.setGeometry(QtCore.QRect(500, 10, 251, 61))
-        self.ConStatus.setStyleSheet("QLabel#connectionStatus {\n"
-"    background-color: #1ab394;\n"
-"    color: white;\n"
-"    border-radius: 10px;\n"
-"    padding: 4px 10px;\n"
-"    font-weight: bold;\n"
-"}\n"
-"")
-        self.ConStatus.setText("")
-        self.ConStatus.setObjectName("ConStatus")
-        self.groupBox = QtWidgets.QGroupBox(self.scrollAreaWidgetContents)
-        self.groupBox.setGeometry(QtCore.QRect(10, 80, 251, 591))
-        font = QtGui.QFont()
-        font.setFamily("Arial Rounded MT Bold")
-        font.setPointSize(10)
-        self.groupBox.setFont(font)
-        self.groupBox.setStyleSheet("QGroupBox {\n"
-"    border: 1px solid #170c66;\n"
-"    margin-top: 15px;\n"
-"    background-color: rgba(30, 30, 47, 204);\n"
-"    border-radius:15px;\n"
-"}\n"
-"/*\n"
-"QGroupBox::title {\n"
-"    subcontrol-origin: margin;\n"
-"    subcontrol-position: top left;\n"
-"    padding: 0 5px;\n"
-"    font-weight: bold;\n"
-"    color: white;\n"
-"    background-color: rgba(30, 30, 47, 204);\n"
-"    border-top-left-radius: 10px;\n"
-"    border-top-right-radius: 10px;\n"
-"    border-bottom-right-radius: 10px;\n"
-"    border-bottom-left-radius: 0px;\n"
-"    padding:3px;\n"
-"    border: 1px solid black;\n"
-"}*/\n"
-"\n"
-"QGroupBox::title {\n"
-"    subcontrol-origin: margin;\n"
-"    subcontrol-position: top left;\n"
-"    padding: 0 0 0 0;\n"
-"    height: 0px;\n"
-"}\n"
-"")
-        self.groupBox.setObjectName("groupBox")
-        self.pushButton_2 = QtWidgets.QPushButton(self.groupBox)
-        self.pushButton_2.setGeometry(QtCore.QRect(0, 30, 251, 41))
-        font = QtGui.QFont()
-        font.setFamily("Arial Rounded MT Bold")
-        font.setPointSize(12)
-        self.pushButton_2.setFont(font)
-        self.pushButton_2.setStyleSheet("QPushButton {\n"
-"    background-color: #120e2e;\n"
-"    color: white;\n"
-"    padding: 6px 12px;\n"
-"    border:none;\n"
-"}\n"
-"")
-        icon4 = QtGui.QIcon()
-        icon4.addPixmap(QtGui.QPixmap(resource_path("Icons/lan.png")), QtGui.QIcon.Normal, QtGui.QIcon.Off)
-        self.pushButton_2.setIcon(icon4)
-        self.pushButton_2.setIconSize(QtCore.QSize(25, 25))
-        self.pushButton_2.setObjectName("pushButton_2")
-        self.comPort = QtWidgets.QComboBox(self.groupBox)
-        self.comPort.setGeometry(QtCore.QRect(20, 110, 201, 41))
-        self.comPort.setStyleSheet("QComboBox {\n"
-"    border-top-left-radius: 10px;\n"
-"    border-top-right-radius: 0px;\n"
-"    border-bottom-right-radius: 0px;\n"
-"    border-bottom-left-radius: 10px;\n"
-"    padding: 5px;\n"
-"    background-color: rgba(30, 30, 47, 204);\n"
-"    border: 0.5px solid #170c66;\n"
-"}")
+        self.headerLayout.addWidget(self.helpBtn)
+        self.mainLayout.addWidget(self.headerBar)
+        self.bodyLayout = QtWidgets.QHBoxLayout()
+        self.bodyLayout.setContentsMargins(12, 12, 12, 12)
+        self.bodyLayout.setSpacing(6)
+        self.bodyLayout.setObjectName("bodyLayout")
+        self.sideBar = QtWidgets.QScrollArea(Form)
+        self.sideBar.setMinimumSize(QtCore.QSize(292, 0))
+        self.sideBar.setMaximumSize(QtCore.QSize(292, 16777215))
+        self.sideBar.setFrameShape(QtWidgets.QFrame.NoFrame)
+        self.sideBar.setHorizontalScrollBarPolicy(QtCore.Qt.ScrollBarAlwaysOff)
+        self.sideBar.setWidgetResizable(True)
+        self.sideBar.setObjectName("sideBar")
+        self.sideContents = QtWidgets.QWidget()
+        self.sideContents.setObjectName("sideContents")
+        self.sideLayout = QtWidgets.QVBoxLayout(self.sideContents)
+        self.sideLayout.setContentsMargins(0, 0, 6, 0)
+        self.sideLayout.setSpacing(10)
+        self.sideLayout.setObjectName("sideLayout")
+        self.connectionCard = QtWidgets.QFrame(self.sideContents)
+        self.connectionCard.setObjectName("connectionCard")
+        self.connectionLayout = QtWidgets.QVBoxLayout(self.connectionCard)
+        self.connectionLayout.setContentsMargins(14, 12, 14, 14)
+        self.connectionLayout.setSpacing(6)
+        self.connectionLayout.setObjectName("connectionLayout")
+        self.connectionTitle = QtWidgets.QLabel(self.connectionCard)
+        self.connectionTitle.setObjectName("connectionTitle")
+        self.connectionLayout.addWidget(self.connectionTitle)
+        self.comPortLabel = QtWidgets.QLabel(self.connectionCard)
+        self.comPortLabel.setObjectName("comPortLabel")
+        self.connectionLayout.addWidget(self.comPortLabel)
+        self.comPort = QtWidgets.QComboBox(self.connectionCard)
+        sizePolicy = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.Ignored, QtWidgets.QSizePolicy.Fixed)
+        sizePolicy.setHorizontalStretch(0)
+        sizePolicy.setVerticalStretch(0)
+        sizePolicy.setHeightForWidth(self.comPort.sizePolicy().hasHeightForWidth())
+        self.comPort.setSizePolicy(sizePolicy)
+        self.comPort.setMinimumSize(QtCore.QSize(0, 34))
         self.comPort.setObjectName("comPort")
-        self.label = QtWidgets.QLabel(self.groupBox)
-        self.label.setGeometry(QtCore.QRect(20, 90, 71, 21))
-        font = QtGui.QFont()
-        font.setFamily("Arial Rounded MT Bold")
-        font.setPointSize(10)
-        self.label.setFont(font)
-        self.label.setStyleSheet("QLabel {\n"
-"    background-color: transparent;\n"
-"    color:#a6a3b8;\n"
-"    border-radius:10px;\n"
-"}\n"
-"")
-        self.label.setObjectName("label")
-        self.baudRate = QtWidgets.QComboBox(self.groupBox)
-        self.baudRate.setGeometry(QtCore.QRect(20, 180, 201, 41))
-        self.baudRate.setStyleSheet("QComboBox {\n"
-"    border-top-left-radius: 10px;\n"
-"    border-top-right-radius: 0px;\n"
-"    border-bottom-right-radius: 0px;\n"
-"    border-bottom-left-radius: 10px;\n"
-"    padding: 5px;\n"
-"    background-color: rgba(30, 30, 47, 204);\n"
-"    border: 0.5px solid #170c66;\n"
-"}")
+        self.connectionLayout.addWidget(self.comPort)
+        self.baudRateLabel = QtWidgets.QLabel(self.connectionCard)
+        self.baudRateLabel.setObjectName("baudRateLabel")
+        self.connectionLayout.addWidget(self.baudRateLabel)
+        self.baudRate = QtWidgets.QComboBox(self.connectionCard)
+        sizePolicy = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.Ignored, QtWidgets.QSizePolicy.Fixed)
+        sizePolicy.setHorizontalStretch(0)
+        sizePolicy.setVerticalStretch(0)
+        sizePolicy.setHeightForWidth(self.baudRate.sizePolicy().hasHeightForWidth())
+        self.baudRate.setSizePolicy(sizePolicy)
+        self.baudRate.setMinimumSize(QtCore.QSize(0, 34))
         self.baudRate.setObjectName("baudRate")
-        self.badeRateLabel = QtWidgets.QLabel(self.groupBox)
-        self.badeRateLabel.setGeometry(QtCore.QRect(20, 160, 71, 21))
-        font = QtGui.QFont()
-        font.setFamily("Arial Rounded MT Bold")
-        font.setPointSize(10)
-        self.badeRateLabel.setFont(font)
-        self.badeRateLabel.setStyleSheet("QLabel {\n"
-"    background-color: transparent;\n"
-"    color:#a6a3b8;\n"
-"    border-radius:10px;\n"
-"}\n"
-"")
-        self.badeRateLabel.setObjectName("badeRateLabel")
-        self.pushButton_4 = QtWidgets.QPushButton(self.groupBox)
-        self.pushButton_4.setGeometry(QtCore.QRect(0, 300, 251, 41))
-        font = QtGui.QFont()
-        font.setFamily("Arial Rounded MT Bold")
-        font.setPointSize(12)
-        self.pushButton_4.setFont(font)
-        self.pushButton_4.setStyleSheet("QPushButton {\n"
-"    background-color: #120e2e;\n"
-"    color: white;\n"
-"    padding: 6px 12px;\n"
-"    border:none;\n"
-"}\n"
-"")
-        icon5 = QtGui.QIcon()
-        icon5.addPixmap(QtGui.QPixmap(resource_path("Icons/scatter-graph.png")), QtGui.QIcon.Normal, QtGui.QIcon.Off)
-        self.pushButton_4.setIcon(icon5)
-        self.pushButton_4.setIconSize(QtCore.QSize(25, 25))
-        self.pushButton_4.setObjectName("pushButton_4")
-        self.scanMode = QtWidgets.QComboBox(self.groupBox)
-        self.scanMode.setGeometry(QtCore.QRect(20, 380, 201, 41))
-        self.scanMode.setStyleSheet("QComboBox {\n"
-"    border-top-left-radius: 10px;\n"
-"    border-top-right-radius: 0px;\n"
-"    border-bottom-right-radius: 0px;\n"
-"    border-bottom-left-radius: 10px;\n"
-"    padding: 5px;\n"
-"    background-color: rgba(30, 30, 47, 204);\n"
-"    border: 0.5px solid #170c66;\n"
-"}")
-        self.scanMode.setObjectName("scanMode")
-        self.scanModeLabel = QtWidgets.QLabel(self.groupBox)
-        self.scanModeLabel.setGeometry(QtCore.QRect(20, 360, 71, 21))
-        font = QtGui.QFont()
-        font.setFamily("Arial Rounded MT Bold")
-        font.setPointSize(10)
-        self.scanModeLabel.setFont(font)
-        self.scanModeLabel.setStyleSheet("QLabel {\n"
-"    background-color: transparent;\n"
-"    color:#a6a3b8;\n"
-"    border-radius:10px;\n"
-"}\n"
-"")
-        self.scanModeLabel.setObjectName("scanModeLabel")
-        self.waveLengthLabel = QtWidgets.QLabel(self.groupBox)
-        self.waveLengthLabel.setGeometry(QtCore.QRect(20, 510, 131, 21))
-        font = QtGui.QFont()
-        font.setFamily("Arial Rounded MT Bold")
-        font.setPointSize(10)
-        self.waveLengthLabel.setFont(font)
-        self.waveLengthLabel.setStyleSheet("QLabel {\n"
-"    background-color: transparent;\n"
-"    color:#a6a3b8;\n"
-"    border-radius:10px;\n"
-"}\n"
-"")
-        self.waveLengthLabel.setObjectName("waveLengthLabel")
-        self.minWaveLength = QtWidgets.QComboBox(self.groupBox)
-        self.minWaveLength.setGeometry(QtCore.QRect(20, 530, 71, 41))
-        self.minWaveLength.setStyleSheet("QComboBox {\n"
-"    border-top-left-radius: 10px;\n"
-"    border-top-right-radius: 0px;\n"
-"    border-bottom-right-radius: 0px;\n"
-"    border-bottom-left-radius: 10px;\n"
-"    padding: 5px;\n"
-"    background-color: rgba(30, 30, 47, 204);\n"
-"    border: 0.5px solid #170c66;\n"
-"}")
-        self.minWaveLength.setObjectName("minWaveLength")
-        self.maxWaveLength = QtWidgets.QComboBox(self.groupBox)
-        self.maxWaveLength.setGeometry(QtCore.QRect(150, 530, 71, 41))
-        self.maxWaveLength.setStyleSheet("QComboBox {\n"
-"    border-top-left-radius: 10px;\n"
-"    border-top-right-radius: 0px;\n"
-"    border-bottom-right-radius: 0px;\n"
-"    border-bottom-left-radius: 10px;\n"
-"    padding: 5px;\n"
-"    background-color: rgba(30, 30, 47, 204);\n"
-"    border: 0.5px solid #170c66;\n"
-"}")
-        self.maxWaveLength.setObjectName("maxWaveLength")
-        self.scanModeLabel_3 = QtWidgets.QLabel(self.groupBox)
-        self.scanModeLabel_3.setGeometry(QtCore.QRect(110, 550, 21, 21))
-        font = QtGui.QFont()
-        font.setFamily("Arial Rounded MT Bold")
-        font.setPointSize(10)
-        self.scanModeLabel_3.setFont(font)
-        self.scanModeLabel_3.setStyleSheet("QLabel {\n"
-"    background-color: transparent;\n"
-"    color:#a6a3b8;\n"
-"    border-radius:10px;\n"
-"}\n"
-"")
-        self.scanModeLabel_3.setObjectName("scanModeLabel_3")
-        self.connectBtn = QtWidgets.QPushButton(self.groupBox)
-        self.connectBtn.setGeometry(QtCore.QRect(130, 240, 101, 41))
-        font = QtGui.QFont()
-        font.setFamily("Arial Rounded MT Bold")
-        font.setPointSize(10)
-        self.connectBtn.setFont(font)
-        self.connectBtn.setStyleSheet("QPushButton {\n"
-"    background-color: #4c8c0b;\n"
-"    color:black;\n"
-"    border: 1px solid #3c3c5c;\n"
-"    border-radius: 15px;\n"
-"    padding: 6px 12px;\n"
-"}\n"
-"\n"
-"QPushButton:hover {\n"
-"    background-color: #234203;\n"
-"    color: white;\n"
-"}\n"
-"\n"
-"")
-        self.connectBtn.setObjectName("connectBtn")
-        self.refreshBtn = QtWidgets.QPushButton(self.groupBox)
-        self.refreshBtn.setGeometry(QtCore.QRect(10, 240, 101, 41))
-        font = QtGui.QFont()
-        font.setFamily("Arial Rounded MT Bold")
-        font.setPointSize(10)
-        self.refreshBtn.setFont(font)
-        self.refreshBtn.setStyleSheet("QPushButton {\n"
-"    background-color: #0f2dbf;\n"
-"    color:black;\n"
-"    border: 1px solid #3c3c5c;\n"
-"    border-radius: 15px;\n"
-"    padding: 6px 12px;\n"
-"}\n"
-"\n"
-"QPushButton:hover {\n"
-"    background-color: #07124a;\n"
-"    color:white;\n"
-"}\n"
-"\n"
-"")
+        self.connectionLayout.addWidget(self.baudRate)
+        self.connectionButtons = QtWidgets.QHBoxLayout()
+        self.connectionButtons.setContentsMargins(0, 0, 0, 0)
+        self.connectionButtons.setSpacing(8)
+        self.connectionButtons.setObjectName("connectionButtons")
+        self.refreshBtn = QtWidgets.QPushButton(self.connectionCard)
+        self.refreshBtn.setMinimumSize(QtCore.QSize(0, 36))
+        self.refreshBtn.setCursor(QtGui.QCursor(QtCore.Qt.PointingHandCursor))
         self.refreshBtn.setObjectName("refreshBtn")
-        self.plotModeLabel = QtWidgets.QLabel(self.groupBox)
-        self.plotModeLabel.setGeometry(QtCore.QRect(20, 430, 91, 21))
-        font = QtGui.QFont()
-        font.setFamily("Arial Rounded MT Bold")
-        font.setPointSize(10)
-        self.plotModeLabel.setFont(font)
-        self.plotModeLabel.setStyleSheet("QLabel {\n"
-"    background-color: transparent;\n"
-"    color:#a6a3b8;\n"
-"    border-radius:10px;\n"
-"}\n"
-"")
+        self.connectionButtons.addWidget(self.refreshBtn)
+        self.connectBtn = QtWidgets.QPushButton(self.connectionCard)
+        self.connectBtn.setMinimumSize(QtCore.QSize(0, 36))
+        self.connectBtn.setCursor(QtGui.QCursor(QtCore.Qt.PointingHandCursor))
+        self.connectBtn.setObjectName("connectBtn")
+        self.connectionButtons.addWidget(self.connectBtn)
+        self.connectionLayout.addLayout(self.connectionButtons)
+        self.sideLayout.addWidget(self.connectionCard)
+        self.acquisitionCard = QtWidgets.QFrame(self.sideContents)
+        self.acquisitionCard.setObjectName("acquisitionCard")
+        self.acquisitionLayout = QtWidgets.QVBoxLayout(self.acquisitionCard)
+        self.acquisitionLayout.setContentsMargins(14, 12, 14, 14)
+        self.acquisitionLayout.setSpacing(6)
+        self.acquisitionLayout.setObjectName("acquisitionLayout")
+        self.acquisitionTitle = QtWidgets.QLabel(self.acquisitionCard)
+        self.acquisitionTitle.setObjectName("acquisitionTitle")
+        self.acquisitionLayout.addWidget(self.acquisitionTitle)
+        self.acquisitionGrid = QtWidgets.QGridLayout()
+        self.acquisitionGrid.setContentsMargins(0, 0, 0, 0)
+        self.acquisitionGrid.setSpacing(8)
+        self.acquisitionGrid.setObjectName("acquisitionGrid")
+        self.scanModeLabel = QtWidgets.QLabel(self.acquisitionCard)
+        self.scanModeLabel.setObjectName("scanModeLabel")
+        self.acquisitionGrid.addWidget(self.scanModeLabel, 0, 0, 1, 1)
+        self.plotModeLabel = QtWidgets.QLabel(self.acquisitionCard)
         self.plotModeLabel.setObjectName("plotModeLabel")
-        self.plotMode = QtWidgets.QComboBox(self.groupBox)
-        self.plotMode.setGeometry(QtCore.QRect(20, 450, 201, 41))
-        self.plotMode.setStyleSheet("QComboBox {\n"
-"    border-top-left-radius: 10px;\n"
-"    border-top-right-radius: 0px;\n"
-"    border-bottom-right-radius: 0px;\n"
-"    border-bottom-left-radius: 10px;\n"
-"    padding: 5px;\n"
-"    background-color: rgba(30, 30, 47, 204);\n"
-"    border: 0.5px solid #170c66;\n"
-"}")
+        self.acquisitionGrid.addWidget(self.plotModeLabel, 0, 1, 1, 1)
+        self.scanMode = QtWidgets.QComboBox(self.acquisitionCard)
+        sizePolicy = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.Ignored, QtWidgets.QSizePolicy.Fixed)
+        sizePolicy.setHorizontalStretch(0)
+        sizePolicy.setVerticalStretch(0)
+        sizePolicy.setHeightForWidth(self.scanMode.sizePolicy().hasHeightForWidth())
+        self.scanMode.setSizePolicy(sizePolicy)
+        self.scanMode.setMinimumSize(QtCore.QSize(0, 34))
+        self.scanMode.setObjectName("scanMode")
+        self.acquisitionGrid.addWidget(self.scanMode, 1, 0, 1, 1)
+        self.plotMode = QtWidgets.QComboBox(self.acquisitionCard)
+        sizePolicy = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.Ignored, QtWidgets.QSizePolicy.Fixed)
+        sizePolicy.setHorizontalStretch(0)
+        sizePolicy.setVerticalStretch(0)
+        sizePolicy.setHeightForWidth(self.plotMode.sizePolicy().hasHeightForWidth())
+        self.plotMode.setSizePolicy(sizePolicy)
+        self.plotMode.setMinimumSize(QtCore.QSize(0, 34))
         self.plotMode.setObjectName("plotMode")
-        self.plotWidget = PlotWidget(self.scrollAreaWidgetContents)
-        self.plotWidget.setGeometry(QtCore.QRect(310, 160, 741, 441))
-        self.plotWidget.setObjectName("plotWidget")
-        self.rightGrpBox = QtWidgets.QGroupBox(self.scrollAreaWidgetContents)
-        self.rightGrpBox.setGeometry(QtCore.QRect(1100, 80, 251, 591))
-        font = QtGui.QFont()
-        font.setFamily("Arial Rounded MT Bold")
-        font.setPointSize(10)
-        self.rightGrpBox.setFont(font)
-        self.rightGrpBox.setStyleSheet("QGroupBox {\n"
-"    border: 1px solid #170c66;\n"
-"    margin-top: 15px;\n"
-"    background-color: rgba(30, 30, 47, 204);\n"
-"    border-radius:15px;\n"
-"}\n"
-"/*\n"
-"QGroupBox::title {\n"
-"    subcontrol-origin: margin;\n"
-"    subcontrol-position: top left;\n"
-"    padding: 0 5px;\n"
-"    font-weight: bold;\n"
-"    color: white;\n"
-"    background-color: rgba(30, 30, 47, 204);\n"
-"    border-top-left-radius: 10px;\n"
-"    border-top-right-radius: 10px;\n"
-"    border-bottom-right-radius: 10px;\n"
-"    border-bottom-left-radius: 0px;\n"
-"    padding:3px;\n"
-"    border: 1px solid black;\n"
-"}*/\n"
-"\n"
-"QGroupBox::title {\n"
-"    subcontrol-origin: margin;\n"
-"    subcontrol-position: top left;\n"
-"    padding: 0 0 0 0;\n"
-"    height: 0px;\n"
-"}\n"
-"")
-        self.rightGrpBox.setObjectName("rightGrpBox")
-        self.pushButton_3 = QtWidgets.QPushButton(self.rightGrpBox)
-        self.pushButton_3.setGeometry(QtCore.QRect(0, 30, 251, 41))
-        font = QtGui.QFont()
-        font.setFamily("Arial Rounded MT Bold")
-        font.setPointSize(12)
-        self.pushButton_3.setFont(font)
-        self.pushButton_3.setStyleSheet("QPushButton {\n"
-"    background-color: #120e2e;\n"
-"    color: white;\n"
-"    padding: 6px 12px;\n"
-"    border:none;\n"
-"}\n"
-"")
-        icon6 = QtGui.QIcon()
-        icon6.addPixmap(QtGui.QPixmap(resource_path("Icons/statistics.png")), QtGui.QIcon.Normal, QtGui.QIcon.Off)
-        self.pushButton_3.setIcon(icon6)
-        self.pushButton_3.setIconSize(QtCore.QSize(25, 25))
-        self.pushButton_3.setObjectName("pushButton_3")
-        self.peadValue = QtWidgets.QPushButton(self.rightGrpBox)
-        self.peadValue.setGeometry(QtCore.QRect(20, 90, 221, 31))
-        font = QtGui.QFont()
-        font.setFamily("Arial Rounded MT Bold")
-        font.setPointSize(9)
-        self.peadValue.setFont(font)
-        self.peadValue.setCursor(QtGui.QCursor(QtCore.Qt.PointingHandCursor))
-        self.peadValue.setStyleSheet("QPushButton {\n"
-"    background-color: #2a2a40;\n"
-"    color: white;\n"
-"    border: 1px solid #3c3c5c;\n"
-"    border-radius: 15px;\n"
-"    padding: 6px 12px;\n"
-"}\n"
-"\n"
-"QPushButton:hover {\n"
-"    background-color: #3c3c5c;\n"
-"}\n"
-"")
-        self.peadValue.setObjectName("peadValue")
-        self.centroid = QtWidgets.QPushButton(self.rightGrpBox)
-        self.centroid.setGeometry(QtCore.QRect(20, 130, 221, 31))
-        font = QtGui.QFont()
-        font.setFamily("Arial Rounded MT Bold")
-        font.setPointSize(9)
-        self.centroid.setFont(font)
-        self.centroid.setCursor(QtGui.QCursor(QtCore.Qt.PointingHandCursor))
-        self.centroid.setStyleSheet("QPushButton {\n"
-"    background-color: #2a2a40;\n"
-"    color: white;\n"
-"    border: 1px solid #3c3c5c;\n"
-"    border-radius: 15px;\n"
-"    padding: 6px 12px;\n"
-"}\n"
-"\n"
-"QPushButton:hover {\n"
-"    background-color: #3c3c5c;\n"
-"}\n"
-"")
-        self.centroid.setObjectName("centroid")
-        self.maxIntensity = QtWidgets.QPushButton(self.rightGrpBox)
-        self.maxIntensity.setGeometry(QtCore.QRect(20, 170, 221, 31))
-        font = QtGui.QFont()
-        font.setFamily("Arial Rounded MT Bold")
-        font.setPointSize(9)
-        self.maxIntensity.setFont(font)
-        self.maxIntensity.setCursor(QtGui.QCursor(QtCore.Qt.PointingHandCursor))
-        self.maxIntensity.setStyleSheet("QPushButton {\n"
-"    background-color: #2a2a40;\n"
-"    color: white;\n"
-"    border: 1px solid #3c3c5c;\n"
-"    border-radius: 15px;\n"
-"    padding: 6px 12px;\n"
-"}\n"
-"\n"
-"QPushButton:hover {\n"
-"    background-color: #3c3c5c;\n"
-"}\n"
-"")
-        self.maxIntensity.setObjectName("maxIntensity")
-        self.fwhm = QtWidgets.QPushButton(self.rightGrpBox)
-        self.fwhm.setGeometry(QtCore.QRect(20, 250, 221, 31))
-        font = QtGui.QFont()
-        font.setFamily("Arial Rounded MT Bold")
-        font.setPointSize(9)
-        self.fwhm.setFont(font)
-        self.fwhm.setCursor(QtGui.QCursor(QtCore.Qt.PointingHandCursor))
-        self.fwhm.setStyleSheet("QPushButton {\n"
-"    background-color: #2a2a40;\n"
-"    color: white;\n"
-"    border: 1px solid #3c3c5c;\n"
-"    border-radius: 15px;\n"
-"    padding: 6px 12px;\n"
-"}\n"
-"\n"
-"QPushButton:hover {\n"
-"    background-color: #3c3c5c;\n"
-"}\n"
-"")
-        self.fwhm.setObjectName("fwhm")
-        self.snr = QtWidgets.QPushButton(self.rightGrpBox)
-        self.snr.setGeometry(QtCore.QRect(20, 290, 221, 31))
-        font = QtGui.QFont()
-        font.setFamily("Arial Rounded MT Bold")
-        font.setPointSize(9)
-        self.snr.setFont(font)
-        self.snr.setCursor(QtGui.QCursor(QtCore.Qt.PointingHandCursor))
-        self.snr.setStyleSheet("QPushButton {\n"
-"    background-color: #2a2a40;\n"
-"    color: white;\n"
-"    border: 1px solid #3c3c5c;\n"
-"    border-radius: 15px;\n"
-"    padding: 6px 12px;\n"
-"}\n"
-"\n"
-"QPushButton:hover {\n"
-"    background-color: #3c3c5c;\n"
-"}\n"
-"")
-        self.snr.setObjectName("snr")
-        self.auc = QtWidgets.QPushButton(self.rightGrpBox)
-        self.auc.setGeometry(QtCore.QRect(20, 210, 221, 31))
-        font = QtGui.QFont()
-        font.setFamily("Arial Rounded MT Bold")
-        font.setPointSize(9)
-        self.auc.setFont(font)
-        self.auc.setCursor(QtGui.QCursor(QtCore.Qt.PointingHandCursor))
-        self.auc.setStyleSheet("QPushButton {\n"
-"    background-color: #2a2a40;\n"
-"    color: white;\n"
-"    border: 1px solid #3c3c5c;\n"
-"    border-radius: 15px;\n"
-"    padding: 6px 12px;\n"
-"}\n"
-"\n"
-"QPushButton:hover {\n"
-"    background-color: #3c3c5c;\n"
-"}\n"
-"")
-        self.auc.setObjectName("auc")
-        self.pushButton_5 = QtWidgets.QPushButton(self.rightGrpBox)
-        self.pushButton_5.setGeometry(QtCore.QRect(0, 340, 251, 41))
-        font = QtGui.QFont()
-        font.setFamily("Arial Rounded MT Bold")
-        font.setPointSize(12)
-        self.pushButton_5.setFont(font)
-        self.pushButton_5.setStyleSheet("QPushButton {\n"
-"    background-color: #120e2e;\n"
-"    color: white;\n"
-"    padding: 6px 12px;\n"
-"    border:none;\n"
-"}\n"
-"")
-        icon7 = QtGui.QIcon()
-        icon7.addPixmap(QtGui.QPixmap(resource_path("Icons/send.png")), QtGui.QIcon.Normal, QtGui.QIcon.Off)
-        self.pushButton_5.setIcon(icon7)
-        self.pushButton_5.setIconSize(QtCore.QSize(25, 25))
-        self.pushButton_5.setObjectName("pushButton_5")
-        self.exportPNG = QtWidgets.QPushButton(self.rightGrpBox)
-        self.exportPNG.setGeometry(QtCore.QRect(20, 390, 211, 41))
-        font = QtGui.QFont()
-        font.setFamily("Arial Rounded MT Bold")
-        font.setPointSize(11)
-        self.exportPNG.setFont(font)
-        self.exportPNG.setCursor(QtGui.QCursor(QtCore.Qt.PointingHandCursor))
-        self.exportPNG.setStyleSheet("QPushButton {\n"
-"    background-color: #3c81d6;\n"
-"    color: black;\n"
-"    border: 1px solid #3c3c5c;\n"
-"    border-radius: 15px;\n"
-"    padding: 6px 12px;\n"
-"}\n"
-"\n"
-"QPushButton:hover {\n"
-"    background-color: #0d1f36;\n"
-"    color: white;\n"
-"}\n"
-"")
-        icon8 = QtGui.QIcon()
-        icon8.addPixmap(QtGui.QPixmap(resource_path("Icons/png-file-.png")), QtGui.QIcon.Normal, QtGui.QIcon.Off)
-        self.exportPNG.setIcon(icon8)
-        self.exportPNG.setIconSize(QtCore.QSize(25, 25))
-        self.exportPNG.setObjectName("exportPNG")
-        self.exportCSV = QtWidgets.QPushButton(self.rightGrpBox)
-        self.exportCSV.setGeometry(QtCore.QRect(20, 440, 211, 41))
-        font = QtGui.QFont()
-        font.setFamily("Arial Rounded MT Bold")
-        font.setPointSize(11)
-        self.exportCSV.setFont(font)
+        self.acquisitionGrid.addWidget(self.plotMode, 1, 1, 1, 1)
+        self.acquisitionGrid.setColumnStretch(0, 5)
+        self.acquisitionGrid.setColumnStretch(1, 4)
+        self.acquisitionLayout.addLayout(self.acquisitionGrid)
+        self.sideLayout.addWidget(self.acquisitionCard)
+        self.referenceCard = QtWidgets.QFrame(self.sideContents)
+        self.referenceCard.setObjectName("referenceCard")
+        self.referenceLayout = QtWidgets.QVBoxLayout(self.referenceCard)
+        self.referenceLayout.setContentsMargins(14, 12, 14, 14)
+        self.referenceLayout.setSpacing(6)
+        self.referenceLayout.setObjectName("referenceLayout")
+        self.referenceTitle = QtWidgets.QLabel(self.referenceCard)
+        self.referenceTitle.setObjectName("referenceTitle")
+        self.referenceLayout.addWidget(self.referenceTitle)
+        self.referenceLabel = QtWidgets.QLabel(self.referenceCard)
+        self.referenceLabel.setObjectName("referenceLabel")
+        self.referenceLayout.addWidget(self.referenceLabel)
+        self.referenceButtons = QtWidgets.QHBoxLayout()
+        self.referenceButtons.setContentsMargins(0, 0, 0, 0)
+        self.referenceButtons.setSpacing(8)
+        self.referenceButtons.setObjectName("referenceButtons")
+        self.setRefBtn = QtWidgets.QPushButton(self.referenceCard)
+        self.setRefBtn.setMinimumSize(QtCore.QSize(0, 36))
+        self.setRefBtn.setCursor(QtGui.QCursor(QtCore.Qt.PointingHandCursor))
+        self.setRefBtn.setObjectName("setRefBtn")
+        self.referenceButtons.addWidget(self.setRefBtn)
+        self.clearRefBtn = QtWidgets.QPushButton(self.referenceCard)
+        self.clearRefBtn.setMinimumSize(QtCore.QSize(0, 36))
+        self.clearRefBtn.setCursor(QtGui.QCursor(QtCore.Qt.PointingHandCursor))
+        self.clearRefBtn.setObjectName("clearRefBtn")
+        self.referenceButtons.addWidget(self.clearRefBtn)
+        self.referenceLayout.addLayout(self.referenceButtons)
+        self.absorbanceCheck = QtWidgets.QCheckBox(self.referenceCard)
+        self.absorbanceCheck.setMinimumSize(QtCore.QSize(0, 26))
+        self.absorbanceCheck.setObjectName("absorbanceCheck")
+        self.referenceLayout.addWidget(self.absorbanceCheck)
+        self.sideLayout.addWidget(self.referenceCard)
+        self.exportCard = QtWidgets.QFrame(self.sideContents)
+        self.exportCard.setObjectName("exportCard")
+        self.exportLayout = QtWidgets.QVBoxLayout(self.exportCard)
+        self.exportLayout.setContentsMargins(14, 12, 14, 14)
+        self.exportLayout.setSpacing(8)
+        self.exportLayout.setObjectName("exportLayout")
+        self.exportTitle = QtWidgets.QLabel(self.exportCard)
+        self.exportTitle.setObjectName("exportTitle")
+        self.exportLayout.addWidget(self.exportTitle)
+        self.exportButtons1 = QtWidgets.QHBoxLayout()
+        self.exportButtons1.setContentsMargins(0, 0, 0, 0)
+        self.exportButtons1.setSpacing(8)
+        self.exportButtons1.setObjectName("exportButtons1")
+        self.exportCSV = QtWidgets.QPushButton(self.exportCard)
+        self.exportCSV.setMinimumSize(QtCore.QSize(0, 36))
         self.exportCSV.setCursor(QtGui.QCursor(QtCore.Qt.PointingHandCursor))
-        self.exportCSV.setStyleSheet("QPushButton {\n"
-"    background-color: #0ea12c;\n"
-"    color: black;\n"
-"    border: 1px solid #3c3c5c;\n"
-"    border-radius: 15px;\n"
-"    padding: 6px 12px;\n"
-"}\n"
-"\n"
-"QPushButton:hover {\n"
-"    background-color: #064220;\n"
-"    color: white;\n"
-"}\n"
-"")
-        icon9 = QtGui.QIcon()
-        icon9.addPixmap(QtGui.QPixmap(resource_path("Icons/csv-file.png")), QtGui.QIcon.Normal, QtGui.QIcon.Off)
-        self.exportCSV.setIcon(icon9)
-        self.exportCSV.setIconSize(QtCore.QSize(25, 25))
         self.exportCSV.setObjectName("exportCSV")
-        self.exportSS = QtWidgets.QPushButton(self.rightGrpBox)
-        self.exportSS.setGeometry(QtCore.QRect(20, 490, 211, 41))
-        font = QtGui.QFont()
-        font.setFamily("Arial Rounded MT Bold")
-        font.setPointSize(11)
-        self.exportSS.setFont(font)
-        self.exportSS.setCursor(QtGui.QCursor(QtCore.Qt.PointingHandCursor))
-        self.exportSS.setStyleSheet("QPushButton {\n"
-"    background-color: #15d6a6;\n"
-"    color: black;\n"
-"    border: 1px solid #3c3c5c;\n"
-"    border-radius: 15px;\n"
-"    padding: 6px 12px;\n"
-"}\n"
-"\n"
-"QPushButton:hover {\n"
-"    background-color: #094536;\n"
-"    color:white;\n"
-"}\n"
-"")
-        icon10 = QtGui.QIcon()
-        icon10.addPixmap(QtGui.QPixmap(resource_path("Icons/display.png")), QtGui.QIcon.Normal, QtGui.QIcon.Off)
-        self.exportSS.setIcon(icon10)
-        self.exportSS.setIconSize(QtCore.QSize(25, 25))
-        self.exportSS.setObjectName("exportSS")
-        self.exportFullReport = QtWidgets.QPushButton(self.rightGrpBox)
-        self.exportFullReport.setGeometry(QtCore.QRect(20, 540, 211, 41))
-        font = QtGui.QFont()
-        font.setFamily("Arial Rounded MT Bold")
-        font.setPointSize(11)
-        self.exportFullReport.setFont(font)
+        self.exportButtons1.addWidget(self.exportCSV)
+        self.exportPNG = QtWidgets.QPushButton(self.exportCard)
+        self.exportPNG.setMinimumSize(QtCore.QSize(0, 36))
+        self.exportPNG.setCursor(QtGui.QCursor(QtCore.Qt.PointingHandCursor))
+        self.exportPNG.setObjectName("exportPNG")
+        self.exportButtons1.addWidget(self.exportPNG)
+        self.exportLayout.addLayout(self.exportButtons1)
+        self.exportButtons2 = QtWidgets.QHBoxLayout()
+        self.exportButtons2.setContentsMargins(0, 0, 0, 0)
+        self.exportButtons2.setSpacing(8)
+        self.exportButtons2.setObjectName("exportButtons2")
+        self.exportFullReport = QtWidgets.QPushButton(self.exportCard)
+        self.exportFullReport.setMinimumSize(QtCore.QSize(0, 36))
         self.exportFullReport.setCursor(QtGui.QCursor(QtCore.Qt.PointingHandCursor))
-        self.exportFullReport.setStyleSheet("QPushButton {\n"
-"    background-color: #8e12cc;\n"
-"    color: black;\n"
-"    border: 1px solid #3c3c5c;\n"
-"    border-radius: 15px;\n"
-"    padding: 6px 12px;\n"
-"}\n"
-"\n"
-"QPushButton:hover {\n"
-"    background-color: #34074a;\n"
-"    color:white;\n"
-"}\n"
-"")
-        icon11 = QtGui.QIcon()
-        icon11.addPixmap(QtGui.QPixmap(resource_path("Icons/data-analysis.png")), QtGui.QIcon.Normal, QtGui.QIcon.Off)
-        self.exportFullReport.setIcon(icon11)
-        self.exportFullReport.setIconSize(QtCore.QSize(25, 25))
         self.exportFullReport.setObjectName("exportFullReport")
-        self.groupBox_3 = QtWidgets.QGroupBox(self.scrollAreaWidgetContents)
-        self.groupBox_3.setGeometry(QtCore.QRect(290, 80, 781, 591))
+        self.exportButtons2.addWidget(self.exportFullReport)
+        self.exportSS = QtWidgets.QPushButton(self.exportCard)
+        self.exportSS.setMinimumSize(QtCore.QSize(0, 36))
+        self.exportSS.setCursor(QtGui.QCursor(QtCore.Qt.PointingHandCursor))
+        self.exportSS.setObjectName("exportSS")
+        self.exportButtons2.addWidget(self.exportSS)
+        self.exportLayout.addLayout(self.exportButtons2)
+        self.sideLayout.addWidget(self.exportCard)
+        spacerItem1 = QtWidgets.QSpacerItem(10, 10, QtWidgets.QSizePolicy.Minimum, QtWidgets.QSizePolicy.Expanding)
+        self.sideLayout.addItem(spacerItem1)
+        self.sideBar.setWidget(self.sideContents)
+        self.bodyLayout.addWidget(self.sideBar)
+        self.contentLayout = QtWidgets.QVBoxLayout()
+        self.contentLayout.setContentsMargins(0, 0, 0, 0)
+        self.contentLayout.setSpacing(10)
+        self.contentLayout.setObjectName("contentLayout")
+        self.metricCards = QtWidgets.QGridLayout()
+        self.metricCards.setContentsMargins(0, 0, 0, 0)
+        self.metricCards.setSpacing(10)
+        self.metricCards.setObjectName("metricCards")
+        self.peakValueCard = QtWidgets.QFrame(Form)
+        self.peakValueCard.setObjectName("peakValueCard")
+        self.peakValueCardLayout = QtWidgets.QVBoxLayout(self.peakValueCard)
+        self.peakValueCardLayout.setContentsMargins(14, 10, 10, 10)
+        self.peakValueCardLayout.setSpacing(2)
+        self.peakValueCardLayout.setObjectName("peakValueCardLayout")
+        self.peakValueLabel = QtWidgets.QLabel(self.peakValueCard)
+        self.peakValueLabel.setObjectName("peakValueLabel")
+        self.peakValueCardLayout.addWidget(self.peakValueLabel)
+        self.peakValue = QtWidgets.QLabel(self.peakValueCard)
+        self.peakValue.setObjectName("peakValue")
+        self.peakValueCardLayout.addWidget(self.peakValue)
+        self.metricCards.addWidget(self.peakValueCard, 0, 0, 1, 1)
+        self.maxIntensityCard = QtWidgets.QFrame(Form)
+        self.maxIntensityCard.setObjectName("maxIntensityCard")
+        self.maxIntensityCardLayout = QtWidgets.QVBoxLayout(self.maxIntensityCard)
+        self.maxIntensityCardLayout.setContentsMargins(14, 10, 10, 10)
+        self.maxIntensityCardLayout.setSpacing(2)
+        self.maxIntensityCardLayout.setObjectName("maxIntensityCardLayout")
+        self.maxIntensityLabel = QtWidgets.QLabel(self.maxIntensityCard)
+        self.maxIntensityLabel.setObjectName("maxIntensityLabel")
+        self.maxIntensityCardLayout.addWidget(self.maxIntensityLabel)
+        self.maxIntensity = QtWidgets.QLabel(self.maxIntensityCard)
+        self.maxIntensity.setObjectName("maxIntensity")
+        self.maxIntensityCardLayout.addWidget(self.maxIntensity)
+        self.metricCards.addWidget(self.maxIntensityCard, 0, 1, 1, 1)
+        self.fwhmCard = QtWidgets.QFrame(Form)
+        self.fwhmCard.setObjectName("fwhmCard")
+        self.fwhmCardLayout = QtWidgets.QVBoxLayout(self.fwhmCard)
+        self.fwhmCardLayout.setContentsMargins(14, 10, 10, 10)
+        self.fwhmCardLayout.setSpacing(2)
+        self.fwhmCardLayout.setObjectName("fwhmCardLayout")
+        self.fwhmLabel = QtWidgets.QLabel(self.fwhmCard)
+        self.fwhmLabel.setObjectName("fwhmLabel")
+        self.fwhmCardLayout.addWidget(self.fwhmLabel)
+        self.fwhm = QtWidgets.QLabel(self.fwhmCard)
+        self.fwhm.setObjectName("fwhm")
+        self.fwhmCardLayout.addWidget(self.fwhm)
+        self.metricCards.addWidget(self.fwhmCard, 0, 2, 1, 1)
+        self.centroidCard = QtWidgets.QFrame(Form)
+        self.centroidCard.setObjectName("centroidCard")
+        self.centroidCardLayout = QtWidgets.QVBoxLayout(self.centroidCard)
+        self.centroidCardLayout.setContentsMargins(14, 10, 10, 10)
+        self.centroidCardLayout.setSpacing(2)
+        self.centroidCardLayout.setObjectName("centroidCardLayout")
+        self.centroidLabel = QtWidgets.QLabel(self.centroidCard)
+        self.centroidLabel.setObjectName("centroidLabel")
+        self.centroidCardLayout.addWidget(self.centroidLabel)
+        self.centroid = QtWidgets.QLabel(self.centroidCard)
+        self.centroid.setObjectName("centroid")
+        self.centroidCardLayout.addWidget(self.centroid)
+        self.metricCards.addWidget(self.centroidCard, 0, 3, 1, 1)
+        self.aucCard = QtWidgets.QFrame(Form)
+        self.aucCard.setObjectName("aucCard")
+        self.aucCardLayout = QtWidgets.QVBoxLayout(self.aucCard)
+        self.aucCardLayout.setContentsMargins(14, 10, 10, 10)
+        self.aucCardLayout.setSpacing(2)
+        self.aucCardLayout.setObjectName("aucCardLayout")
+        self.aucLabel = QtWidgets.QLabel(self.aucCard)
+        self.aucLabel.setObjectName("aucLabel")
+        self.aucCardLayout.addWidget(self.aucLabel)
+        self.auc = QtWidgets.QLabel(self.aucCard)
+        self.auc.setObjectName("auc")
+        self.aucCardLayout.addWidget(self.auc)
+        self.metricCards.addWidget(self.aucCard, 0, 4, 1, 1)
+        self.snrCard = QtWidgets.QFrame(Form)
+        self.snrCard.setObjectName("snrCard")
+        self.snrCardLayout = QtWidgets.QVBoxLayout(self.snrCard)
+        self.snrCardLayout.setContentsMargins(14, 10, 10, 10)
+        self.snrCardLayout.setSpacing(2)
+        self.snrCardLayout.setObjectName("snrCardLayout")
+        self.snrLabel = QtWidgets.QLabel(self.snrCard)
+        self.snrLabel.setObjectName("snrLabel")
+        self.snrCardLayout.addWidget(self.snrLabel)
+        self.snr = QtWidgets.QLabel(self.snrCard)
+        self.snr.setObjectName("snr")
+        self.snrCardLayout.addWidget(self.snr)
+        self.metricCards.addWidget(self.snrCard, 0, 5, 1, 1)
+        self.contentLayout.addLayout(self.metricCards)
+        self.plotCard = QtWidgets.QFrame(Form)
+        self.plotCard.setObjectName("plotCard")
+        self.plotCardLayout = QtWidgets.QVBoxLayout(self.plotCard)
+        self.plotCardLayout.setContentsMargins(16, 12, 16, 12)
+        self.plotCardLayout.setSpacing(8)
+        self.plotCardLayout.setObjectName("plotCardLayout")
+        self.plotToolbar = QtWidgets.QHBoxLayout()
+        self.plotToolbar.setContentsMargins(0, 0, 0, 0)
+        self.plotToolbar.setSpacing(8)
+        self.plotToolbar.setObjectName("plotToolbar")
+        self.plotTitle = QtWidgets.QLabel(self.plotCard)
+        self.plotTitle.setObjectName("plotTitle")
+        self.plotToolbar.addWidget(self.plotTitle)
+        spacerItem2 = QtWidgets.QSpacerItem(10, 10, QtWidgets.QSizePolicy.Expanding, QtWidgets.QSizePolicy.Minimum)
+        self.plotToolbar.addItem(spacerItem2)
+        self.zoomBtn = QtWidgets.QPushButton(self.plotCard)
+        self.zoomBtn.setMinimumSize(QtCore.QSize(0, 36))
+        self.zoomBtn.setCursor(QtGui.QCursor(QtCore.Qt.PointingHandCursor))
+        self.zoomBtn.setObjectName("zoomBtn")
+        self.plotToolbar.addWidget(self.zoomBtn)
+        self.clearGrpBtn = QtWidgets.QPushButton(self.plotCard)
+        self.clearGrpBtn.setMinimumSize(QtCore.QSize(0, 36))
+        self.clearGrpBtn.setCursor(QtGui.QCursor(QtCore.Qt.PointingHandCursor))
+        self.clearGrpBtn.setObjectName("clearGrpBtn")
+        self.plotToolbar.addWidget(self.clearGrpBtn)
+        self.stopScanBtn = QtWidgets.QPushButton(self.plotCard)
+        self.stopScanBtn.setMinimumSize(QtCore.QSize(0, 36))
+        self.stopScanBtn.setCursor(QtGui.QCursor(QtCore.Qt.PointingHandCursor))
+        self.stopScanBtn.setObjectName("stopScanBtn")
+        self.plotToolbar.addWidget(self.stopScanBtn)
+        self.startScanBtn = QtWidgets.QPushButton(self.plotCard)
+        self.startScanBtn.setMinimumSize(QtCore.QSize(0, 36))
+        self.startScanBtn.setCursor(QtGui.QCursor(QtCore.Qt.PointingHandCursor))
+        self.startScanBtn.setObjectName("startScanBtn")
+        self.plotToolbar.addWidget(self.startScanBtn)
+        self.plotCardLayout.addLayout(self.plotToolbar)
+        self.plotWidget = PlotWidget(self.plotCard)
         sizePolicy = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.Expanding, QtWidgets.QSizePolicy.Expanding)
         sizePolicy.setHorizontalStretch(0)
         sizePolicy.setVerticalStretch(0)
-        sizePolicy.setHeightForWidth(self.groupBox_3.sizePolicy().hasHeightForWidth())
-        self.groupBox_3.setSizePolicy(sizePolicy)
-        self.groupBox_3.setStyleSheet("QGroupBox {\n"
-"    border: 1px solid #170c66;\n"
-"    margin-top: 15px;\n"
-"    background-color: rgba(30, 30, 47, 204);\n"
-"    border-radius:15px;\n"
-"}\n"
-"/*\n"
-"QGroupBox::title {\n"
-"    subcontrol-origin: margin;\n"
-"    subcontrol-position: top left;\n"
-"    padding: 0 5px;\n"
-"    font-weight: bold;\n"
-"    color: white;\n"
-"    background-color: rgba(30, 30, 47, 204);\n"
-"    border-top-left-radius: 10px;\n"
-"    border-top-right-radius: 10px;\n"
-"    border-bottom-right-radius: 10px;\n"
-"    border-bottom-left-radius: 0px;\n"
-"    padding:3px;\n"
-"    border: 1px solid black;\n"
-"}*/\n"
-"\n"
-"QGroupBox::title {\n"
-"    subcontrol-origin: margin;\n"
-"    subcontrol-position: top left;\n"
-"    padding: 0 0 0 0;\n"
-"    height: 0px;\n"
-"}\n"
-"")
-        self.groupBox_3.setObjectName("groupBox_3")
-        self.startScanBtn = QtWidgets.QPushButton(self.groupBox_3)
-        self.startScanBtn.setGeometry(QtCore.QRect(80, 530, 141, 51))
-        font = QtGui.QFont()
-        font.setFamily("Arial Rounded MT Bold")
-        font.setPointSize(11)
-        self.startScanBtn.setFont(font)
-        self.startScanBtn.setStyleSheet("QPushButton {\n"
-"    background-color: #0d7d0b;\n"
-"    color: black;\n"
-"    border: 1px solid #3c3c5c;\n"
-"    border-radius: 15px;\n"
-"    padding: 6px 12px;\n"
-"}\n"
-"\n"
-"QPushButton:hover {\n"
-"    background-color: #154a09;\n"
-"    color: white;\n"
-"}\n"
-"\n"
-"")
-        icon12 = QtGui.QIcon()
-        icon12.addPixmap(QtGui.QPixmap(resource_path("Icons/rocket.png")), QtGui.QIcon.Normal, QtGui.QIcon.Off)
-        self.startScanBtn.setIcon(icon12)
-        self.startScanBtn.setIconSize(QtCore.QSize(25, 25))
-        self.startScanBtn.setObjectName("startScanBtn")
-        self.stopScanBtn = QtWidgets.QPushButton(self.groupBox_3)
-        self.stopScanBtn.setGeometry(QtCore.QRect(230, 530, 151, 51))
-        font = QtGui.QFont()
-        font.setFamily("Arial Rounded MT Bold")
-        font.setPointSize(11)
-        self.stopScanBtn.setFont(font)
-        self.stopScanBtn.setStyleSheet("QPushButton {\n"
-"    background-color:#e01414;\n"
-"    color: black;\n"
-"    border: 1px solid #3c3c5c;\n"
-"    border-radius: 15px;\n"
-"    padding: 6px 12px;\n"
-"}\n"
-"\n"
-"QPushButton:hover {\n"
-"    background-color: #360909;\n"
-"    color: white;\n"
-"}\n"
-"\n"
-"")
-        icon13 = QtGui.QIcon()
-        icon13.addPixmap(QtGui.QPixmap(resource_path("Icons/stop-watch.png")), QtGui.QIcon.Normal, QtGui.QIcon.Off)
-        self.stopScanBtn.setIcon(icon13)
-        self.stopScanBtn.setIconSize(QtCore.QSize(25, 25))
-        self.stopScanBtn.setObjectName("stopScanBtn")
-        self.clearGrpBtn = QtWidgets.QPushButton(self.groupBox_3)
-        self.clearGrpBtn.setGeometry(QtCore.QRect(390, 530, 151, 51))
-        font = QtGui.QFont()
-        font.setFamily("Arial Rounded MT Bold")
-        font.setPointSize(11)
-        self.clearGrpBtn.setFont(font)
-        self.clearGrpBtn.setStyleSheet("QPushButton {\n"
-"    background-color: #8c790b;\n"
-"    color: black;\n"
-"    border: 1px solid #3c3c5c;\n"
-"    border-radius: 15px;\n"
-"    padding: 6px 12px;\n"
-"}\n"
-"\n"
-"QPushButton:hover {\n"
-"    background-color: #373804;\n"
-"    color:white;\n"
-"}\n"
-"\n"
-"")
-        icon14 = QtGui.QIcon()
-        icon14.addPixmap(QtGui.QPixmap(resource_path("Icons/eraser.png")), QtGui.QIcon.Normal, QtGui.QIcon.Off)
-        self.clearGrpBtn.setIcon(icon14)
-        self.clearGrpBtn.setIconSize(QtCore.QSize(25, 25))
-        self.clearGrpBtn.setObjectName("clearGrpBtn")
-        self.label_2 = QtWidgets.QLabel(self.groupBox_3)
-        self.label_2.setGeometry(QtCore.QRect(250, 30, 311, 41))
-        font = QtGui.QFont()
-        font.setFamily("Arial Rounded MT Bold")
-        font.setPointSize(20)
-        self.label_2.setFont(font)
-        self.label_2.setStyleSheet("QLabel{\n"
-"    background-color:transparent;\n"
-"    color:#bfc3d6;\n"
-"}")
-        self.label_2.setTextFormat(QtCore.Qt.AutoText)
-        self.label_2.setAlignment(QtCore.Qt.AlignCenter)
-        self.label_2.setObjectName("label_2")
-        self.zoomBtn = QtWidgets.QPushButton(self.groupBox_3)
-        self.zoomBtn.setGeometry(QtCore.QRect(550, 530, 151, 51))
-        font = QtGui.QFont()
-        font.setFamily("Arial Rounded MT Bold")
-        font.setPointSize(11)
-        self.zoomBtn.setFont(font)
-        self.zoomBtn.setStyleSheet("QPushButton {\n"
-"    background-color: #945c5c;\n"
-"    color: black;\n"
-"    border: 1px solid #3c3c5c;\n"
-"    border-radius: 15px;\n"
-"    padding: 6px 12px;\n"
-"}\n"
-"\n"
-"QPushButton:hover {\n"
-"    background-color: #361d1d;\n"
-"    color:white;\n"
-"}\n"
-"\n"
-"")
-        icon15 = QtGui.QIcon()
-        icon15.addPixmap(QtGui.QPixmap(resource_path("Icons/zoom.png")), QtGui.QIcon.Normal, QtGui.QIcon.Off)
-        self.zoomBtn.setIcon(icon15)
-        self.zoomBtn.setIconSize(QtCore.QSize(25, 25))
-        self.zoomBtn.setObjectName("zoomBtn")
-        self.groupBox_3.raise_()
-        self.UpperSection.raise_()
-        self.groupBox.raise_()
-        self.plotWidget.raise_()
-        self.rightGrpBox.raise_()
-        self.scrollArea.setWidget(self.scrollAreaWidgetContents)
+        sizePolicy.setHeightForWidth(self.plotWidget.sizePolicy().hasHeightForWidth())
+        self.plotWidget.setSizePolicy(sizePolicy)
+        self.plotWidget.setMinimumSize(QtCore.QSize(240, 110))
+        self.plotWidget.setObjectName("plotWidget")
+        self.plotCardLayout.addWidget(self.plotWidget)
+        self.spectrumBar = SpectrumBar(self.plotCard)
+        self.spectrumBar.setMinimumSize(QtCore.QSize(0, 8))
+        self.spectrumBar.setMaximumSize(QtCore.QSize(16777215, 8))
+        self.spectrumBar.setObjectName("spectrumBar")
+        self.plotCardLayout.addWidget(self.spectrumBar)
+        self.warningLabel = QtWidgets.QLabel(self.plotCard)
+        self.warningLabel.setWordWrap(True)
+        self.warningLabel.setText("")
+        self.warningLabel.setObjectName("warningLabel")
+        self.plotCardLayout.addWidget(self.warningLabel)
+        self.statusLabel = QtWidgets.QLabel(self.plotCard)
+        self.statusLabel.setWordWrap(True)
+        self.statusLabel.setObjectName("statusLabel")
+        self.plotCardLayout.addWidget(self.statusLabel)
+        self.contentLayout.addWidget(self.plotCard)
+        self.contentLayout.setStretch(1, 1)
+        self.bodyLayout.addLayout(self.contentLayout)
+        self.bodyLayout.setStretch(1, 1)
+        self.mainLayout.addLayout(self.bodyLayout)
+        self.mainLayout.setStretch(1, 1)
 
         self.retranslateUi(Form)
         QtCore.QMetaObject.connectSlotsByName(Form)
 
     def retranslateUi(self, Form):
         _translate = QtCore.QCoreApplication.translate
-        Form.setWindowTitle(_translate("Form", "Spectrophotometer"))
+        Form.setWindowTitle(_translate("Form", "SpectroPro Ultra"))
+        self.titleLabel.setText(_translate("Form", "SpectroPro Ultra"))
+        self.connectionStatus.setText(_translate("Form", "Disconnected"))
         self.settingBtn.setText(_translate("Form", "Settings"))
         self.reportBtn.setText(_translate("Form", "Reports"))
-        self.helpBtn.setText(_translate("Form", "Help ?"))
-        self.pushButton.setText(_translate("Form", "SpectroPro Ultra"))
-        self.pushButton_2.setText(_translate("Form", "Connections"))
-        self.label.setText(_translate("Form", "COM Port"))
-        self.badeRateLabel.setText(_translate("Form", "BAUD Rate"))
-        self.pushButton_4.setText(_translate("Form", "Acquisition"))
-        self.scanModeLabel.setText(_translate("Form", "Scan Mode"))
-        self.waveLengthLabel.setText(_translate("Form", "Wave Length Range"))
-        self.scanModeLabel_3.setText(_translate("Form", "to"))
-        self.connectBtn.setText(_translate("Form", "Connect"))
+        self.helpBtn.setText(_translate("Form", "Help"))
+        self.connectionTitle.setText(_translate("Form", "Connection"))
+        self.comPortLabel.setText(_translate("Form", "Port"))
+        self.baudRateLabel.setText(_translate("Form", "Baud rate"))
+        self.baudRate.setToolTip(_translate("Form", "Must match the speed set in the device"))
         self.refreshBtn.setText(_translate("Form", "Refresh"))
-        self.plotModeLabel.setText(_translate("Form", "Plotting Mode"))
-        self.pushButton_3.setText(_translate("Form", "Live Matrics"))
-        self.peadValue.setText(_translate("Form", "Peak Value"))
-        self.centroid.setText(_translate("Form", "Centroid"))
-        self.maxIntensity.setText(_translate("Form", "Max Intensity"))
-        self.fwhm.setText(_translate("Form", "FWHM"))
-        self.snr.setText(_translate("Form", "SNR"))
-        self.auc.setText(_translate("Form", "AUC"))
-        self.pushButton_5.setText(_translate("Form", "Exports"))
-        self.exportPNG.setText(_translate("Form", "Export PNG"))
-        self.exportCSV.setText(_translate("Form", "Export CSV"))
-        self.exportSS.setText(_translate("Form", "Export Screenshot"))
-        self.exportFullReport.setText(_translate("Form", "Export full report"))
-        self.startScanBtn.setText(_translate("Form", "Start Scan"))
-        self.stopScanBtn.setText(_translate("Form", "Stop Scan"))
-        self.clearGrpBtn.setText(_translate("Form", "Clear Graph"))
-        self.label_2.setText(_translate("Form", "Live Spectrum View"))
+        self.refreshBtn.setToolTip(_translate("Form", "Look for connected devices again"))
+        self.connectBtn.setText(_translate("Form", "Connect"))
+        self.acquisitionTitle.setText(_translate("Form", "Acquisition"))
+        self.scanModeLabel.setText(_translate("Form", "Scan mode"))
+        self.plotModeLabel.setText(_translate("Form", "Plot style"))
+        self.scanMode.setToolTip(_translate("Form", "Single: one sweep, then stop. Continuous: keep scanning, and show the newest sweep"))
+        self.referenceTitle.setText(_translate("Form", "Reference"))
+        self.referenceLabel.setText(_translate("Form", "Not set"))
+        self.setRefBtn.setText(_translate("Form", "Set Ref."))
+        self.setRefBtn.setToolTip(_translate("Form", "Use the scan on screen as the blank (I0)"))
+        self.clearRefBtn.setText(_translate("Form", "Clear Ref."))
+        self.absorbanceCheck.setText(_translate("Form", "Show absorbance"))
+        self.absorbanceCheck.setToolTip(_translate("Form", "A = -log10(I / I0). Set a reference first"))
+        self.exportTitle.setText(_translate("Form", "Export"))
+        self.exportCSV.setText(_translate("Form", "CSV"))
+        self.exportCSV.setToolTip(_translate("Form", "Save the readings"))
+        self.exportPNG.setText(_translate("Form", "Graph"))
+        self.exportPNG.setToolTip(_translate("Form", "Save the graph as a PNG picture"))
+        self.exportFullReport.setText(_translate("Form", "Report"))
+        self.exportFullReport.setToolTip(_translate("Form", "Save a PDF report"))
+        self.exportSS.setText(_translate("Form", "Screen"))
+        self.exportSS.setToolTip(_translate("Form", "Save a picture of the whole window"))
+        self.peakValueLabel.setText(_translate("Form", "Peak"))
+        self.peakValue.setText(_translate("Form", "-"))
+        self.maxIntensityLabel.setText(_translate("Form", "Max intensity"))
+        self.maxIntensity.setText(_translate("Form", "-"))
+        self.fwhmLabel.setText(_translate("Form", "Width (FWHM)"))
+        self.fwhm.setText(_translate("Form", "-"))
+        self.centroidLabel.setText(_translate("Form", "Centroid"))
+        self.centroid.setText(_translate("Form", "-"))
+        self.aucLabel.setText(_translate("Form", "Area (AUC)"))
+        self.auc.setText(_translate("Form", "-"))
+        self.snrLabel.setText(_translate("Form", "SNR"))
+        self.snr.setText(_translate("Form", "-"))
+        self.plotTitle.setText(_translate("Form", "Live spectrum"))
         self.zoomBtn.setText(_translate("Form", "Zoom"))
+        self.clearGrpBtn.setText(_translate("Form", "Clear"))
+        self.clearGrpBtn.setToolTip(_translate("Form", "Clear the graph"))
+        self.stopScanBtn.setText(_translate("Form", "Stop"))
+        self.startScanBtn.setText(_translate("Form", "Start scan"))
+        self.statusLabel.setText(_translate("Form", "Choose a port and press Connect."))
 from pyqtgraph import PlotWidget
-
-
-if __name__ == "__main__":
-    import sys
-    app = QtWidgets.QApplication(sys.argv)
-    Form = QtWidgets.QWidget()
-    ui = Ui_Form()
-    ui.setupUi(Form)
-    Form.show()
-    sys.exit(app.exec_())
+from spectrum_bar import SpectrumBar
