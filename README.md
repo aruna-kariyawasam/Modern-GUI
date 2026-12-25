@@ -7,9 +7,11 @@ microcontroller-based instrument, in one window.
 ![PyQt5](https://img.shields.io/badge/PyQt-5.15-41CD52?logo=qt&logoColor=white)
 ![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux-lightgrey)
 
-![Main window showing a calibrated scan, with six measurements above the graph](docs/screenshots/main-dark.png)
+![Main window showing a real scan of room light, with six measurements above the graph](docs/screenshots/main-dark.png)
 
-> The screenshots use the built-in simulated device and an example calibration. They are not real measurements.
+> The scan above is a real reading of room light from the spectrophotometer, taken on 5 July 2025 before wavelength
+> calibration, so it shows positions. The absorbance and PDF report pictures use the built-in simulated device and an
+> example calibration. They are not real measurements.
 
 ## Features
 
@@ -43,7 +45,7 @@ microcontroller-based instrument, in one window.
 <details>
 <summary>On a small 800 x 480 screen</summary>
 
-![Compact layout on a small screen](docs/screenshots/small-screen.png)
+![Compact layout on a small screen, showing the same room light scan](docs/screenshots/small-screen.png)
 
 </details>
 
