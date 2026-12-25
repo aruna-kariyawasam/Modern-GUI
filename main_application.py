@@ -40,7 +40,8 @@ missing, plug the device in and press Refresh.</li>
 one, which stays visible as a faint line. If you stop part-way through a later sweep, the last complete one is kept.</li>
 <li><b>Absorbance.</b> Scan the blank and press Set Ref. Then scan the sample and tick Show absorbance.</li>
 <li><b>Zoom.</b> Press Zoom and drag a box on the graph, or use the mouse wheel. Reset View shows everything again.</li>
-<li><b>Export.</b> XX</li>
+<li><b>Export.</b> Save the readings (CSV), the graph, a PDF report or a picture of the screen. Reports lists your PDFs
+and autosaved scans.</li>
 </ol>
 <h3>Position or wavelength?</h3>
 <p>The device sends positions. They are shown as positions until you enter two known wavelengths in
