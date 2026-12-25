@@ -1304,3 +1304,8 @@ def test_python_layout_matches_the_designer_file():
         return [line for line in text.splitlines() if line and not line.startswith("#")]
     with open(os.path.join(ROOT, "ModernSpectro.py"), encoding="utf-8") as file:
         assert code(file.read()) == code(out.getvalue())
+
+
+def test_help_has_no_placeholder_text():
+    import main_application
+    assert "XX" not in main_application.HELP and "PDF report" in main_application.HELP
