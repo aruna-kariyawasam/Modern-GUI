@@ -8,7 +8,7 @@ from PyQt5.QtGui import QDesktopServices
 from PyQt5.QtWidgets import QApplication, QMenu
 
 APP_NAME = "SpectroPro Ultra"
-APP_VERSION = "2.1.0"
+APP_VERSION = "1.1.0"
 RELEASED = "December 2026"
 DEVELOPER = "Aruna Wickramarathna"
 CONTACT = "arunakariyawasam.official@gmail.com"
