@@ -1140,15 +1140,12 @@ def test_about_page(window, monkeypatch):
     copied = QApplication.clipboard().text()
     for word in (about.APP_NAME, about.APP_VERSION, "Operating system", "pyqtgraph", "numpy", "pyserial"):
         assert word in copied
-    for button, subject in ((dialog.support_button, "Support%20request"), (dialog.bug_button, "Bug%20report")):
-        opened.clear()
-        *mailboxes, _, copy = button.menu().actions()
-        for action in mailboxes:
-            action.trigger()
-        assert [url.split(":")[0] for url in opened] == ["https", "https", "mailto"]
-        assert all(url.endswith("SpectroPro%20Ultra%3A%20" + subject) and about.CONTACT in url for url in opened)
-        copy.trigger()
-        assert QApplication.clipboard().text() == about.CONTACT
+    dialog.support_button.click()
+    dialog.bug_button.click()
+    assert [url.partition("/issues/new?title=")[0] for url in opened] == [about.PROJECT_URL] * 2
+    assert "Support%20request" in opened[0] and "Bug" in opened[1]
+    for name in ("about.py", "README.md"):
+        assert "@" + "gmail" not in open(os.path.join(ROOT, name), encoding="utf-8").read()
     dialog.reject()
 
 

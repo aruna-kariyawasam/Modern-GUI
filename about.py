@@ -5,22 +5,18 @@ from urllib.parse import quote
 
 from PyQt5.QtCore import PYQT_VERSION_STR, QT_VERSION_STR, QUrl
 from PyQt5.QtGui import QDesktopServices
-from PyQt5.QtWidgets import QApplication, QMenu
+from PyQt5.QtWidgets import QApplication
 
 APP_NAME = "SpectroPro Ultra"
 APP_VERSION = "1.1.0"
 RELEASED = "December 2026"
 DEVELOPER = "AKSM"
-CONTACT = "email-removed"
-# A plain mailto: link does nothing useful when Windows hands it to a browser, so the user picks a mailbox.
-MAILBOXES = (("Gmail", "https://mail.google.com/mail/?view=cm&fs=1&to={to}&su={subject}"),
-             ("Outlook.com", "https://outlook.live.com/mail/0/deeplink/compose?to={to}&subject={subject}"),
-             ("Email app on this computer", "mailto:{to}?subject={subject}"))
+PROJECT_URL = "https://github.com/aruna-kariyawasam/Modern-GUI"
 
 
 def application():
     return {"Name": APP_NAME, "Version": APP_VERSION, "Released": RELEASED, "Developer": DEVELOPER,
-            "Contact": CONTACT}
+            "Contact": PROJECT_URL.partition("//")[2]}
 
 
 def system():
@@ -43,13 +39,6 @@ def copy_system_info():
     QApplication.clipboard().setText("\n".join(lines))
 
 
-def mail_menu(button, subject):
-    """Clicking the button offers the mailboxes; each opens a new message to the developer."""
-    menu = QMenu(button)
-    for name, template in MAILBOXES:
-        url = template.format(to=quote(CONTACT, safe="@"), subject=quote(f"{APP_NAME}: {subject}"))
-        menu.addAction(name, lambda url=url: QDesktopServices.openUrl(QUrl(url)))
-    menu.addSeparator()
-    menu.addAction("Copy email address", lambda: QApplication.clipboard().setText(CONTACT))
-    menu.aboutToShow.connect(lambda: menu.setMinimumWidth(button.width()))
-    button.setMenu(menu)
+def open_issue(title):
+    """Open a new message on the project's GitHub page."""
+    QDesktopServices.openUrl(QUrl(f"{PROJECT_URL}/issues/new?title={quote(title)}"))
